@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>午前5時に愛を込めて、</title>
+    <style>
+      :root {
+        --paper: #faf8f2;
+        --ivory: #f5f1e8;
+        --wood: #a67c52;
+        --ink: #3d3a36;
+        --muted: #6e675f;
+        --blue: #6b8ba4;
+        --sage: #7c8b75;
+        --orange: #e4b381;
+        --pink: #e7a4ad;
+        --yellow: #f0d36c;
+        --line: rgba(61, 58, 54, 0.14);
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background:
+          radial-gradient(circle at 18% 8%, rgba(228, 179, 129, 0.32), transparent 24rem),
+          linear-gradient(135deg, #fffaf1 0%, var(--paper) 43%, #eef4f1 100%);
+        color: var(--ink);
+        font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
+      }
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        background:
+          linear-gradient(105deg, rgba(255,255,255,.62) 0 10%, transparent 10% 18%, rgba(255,255,255,.42) 18% 22%, transparent 22% 100%),
+          repeating-linear-gradient(90deg, transparent 0 42px, rgba(166,124,82,.035) 42px 43px);
+      }
+      a { color: inherit; text-decoration: none; }
+      .container { width: min(100% - 32px, 1120px); margin: 0 auto; }
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        border-bottom: 1px solid rgba(61,58,54,.1);
+        background: rgba(250,248,242,.82);
+        backdrop-filter: blur(14px);
+      }
+      nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+      .brand { display: flex; gap: 12px; align-items: center; font-weight: 700; }
+      .brand span:first-child {
+        width: 40px; height: 40px; display: grid; place-items: center;
+        border: 1px solid rgba(61,58,54,.14); border-radius: 50%; background: rgba(255,255,255,.62);
+      }
+      .links { display: flex; flex-wrap: wrap; gap: 4px; color: var(--muted); font-size: 14px; }
+      .links a { padding: 10px 12px; border-radius: 999px; }
+      .links a:hover { background: rgba(255,255,255,.62); }
+      .hero { min-height: calc(100vh - 72px); display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: 42px; padding: 56px 0; }
+      .eyebrow { color: var(--muted); display: inline-flex; align-items: center; gap: 8px; font-size: 14px; }
+      .eyebrow::before { content: ""; width: 24px; height: 1px; background: var(--wood); }
+      h1 { font-size: clamp(48px, 8vw, 94px); line-height: 1.08; margin: 18px 0; font-weight: 600; }
+      h2 { font-size: clamp(32px, 5vw, 54px); line-height: 1.2; margin: 0 0 18px; font-weight: 600; }
+      h3 { margin: 0 0 10px; font-size: 22px; line-height: 1.5; }
+      p { line-height: 2; }
+      .lead { color: var(--muted); font-size: 18px; max-width: 660px; }
+      .button {
+        display: inline-flex; align-items: center; min-height: 44px; border-radius: 999px;
+        border: 1px solid rgba(61,58,54,.18); background: rgba(255,252,245,.86);
+        padding: 10px 16px; margin: 6px 8px 0 0;
+      }
+      .paper {
+        position: relative; border: 1px solid rgba(61,58,54,.12); border-radius: 8px;
+        background: linear-gradient(180deg, rgba(255,255,255,.8), rgba(250,248,242,.94));
+        box-shadow: 0 24px 50px rgba(81,61,39,.12); padding: 32px;
+      }
+      .tape {
+        display: inline-flex; padding: 8px 12px; border-radius: 4px; background: #d8edf1;
+        color: #315565; transform: rotate(-1.2deg); margin-bottom: 18px;
+      }
+      section { padding: 86px 0; }
+      .story-section {
+        min-height: calc(100svh - 72px);
+        display: grid;
+        align-items: center;
+        padding: 76px 0;
+        border-bottom: 1px solid rgba(61,58,54,.1);
+      }
+      .story-layout {
+        display: grid;
+        grid-template-columns: minmax(0,.95fr) minmax(280px,.75fr);
+        gap: clamp(28px, 6vw, 86px);
+        align-items: center;
+      }
+      .story-index {
+        color: rgba(61,58,54,.28);
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(64px, 12vw, 160px);
+        line-height: .8;
+      }
+      .story-title {
+        font-size: clamp(38px, 7vw, 96px);
+        line-height: 1.08;
+        margin: 18px 0;
+        font-weight: 600;
+      }
+      .story-visual {
+        position: sticky;
+        top: 112px;
+        align-self: start;
+      }
+      .dots {
+        position: fixed;
+        z-index: 20;
+        right: 22px;
+        top: 50%;
+        display: grid;
+        gap: 12px;
+        transform: translateY(-50%);
+      }
+      .dots a {
+        width: 10px;
+        height: 10px;
+        border: 1px solid rgba(61,58,54,.34);
+        border-radius: 50%;
+        background: rgba(250,248,242,.84);
+      }
+      .scroll-cue {
+        position: fixed;
+        z-index: 20;
+        left: 18px;
+        bottom: 28px;
+        display: inline-grid;
+        gap: 8px;
+        justify-items: center;
+        color: var(--muted);
+        font-size: 12px;
+        text-transform: uppercase;
+        writing-mode: vertical-rl;
+      }
+      .scroll-cue::before, .scroll-cue::after {
+        content: "";
+        width: 1px;
+        height: 24px;
+        background: rgba(61,58,54,.34);
+      }
+      .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+      .card {
+        min-height: 180px; border: 1px solid var(--line); border-radius: 8px;
+        background: rgba(255,252,245,.72); padding: 24px; transition: .2s ease;
+      }
+      .card:hover { transform: translateY(-2px); box-shadow: 0 18px 36px rgba(81,61,39,.1); }
+      .mark { width: 40px; height: 28px; border-radius: 3px; margin-bottom: 28px; box-shadow: inset 0 -8px 0 rgba(255,255,255,.28); }
+      .blue { background: var(--blue); } .orange { background: var(--orange); }
+      .sage { background: var(--sage); } .pink { background: var(--pink); } .yellow { background: var(--yellow); }
+      .small { color: var(--muted); font-size: 15px; }
+      .radio {
+        width: min(100%, 360px); aspect-ratio: 1.7; border-radius: 28px 28px 18px 18px;
+        background: linear-gradient(145deg, #8bd6d0, #72bfc6); position: relative;
+        box-shadow: 0 22px 40px rgba(49,85,101,.16); margin: auto;
+      }
+      .radio::before {
+        content: ""; position: absolute; width: 32%; height: 28%; right: 12%; top: 20%;
+        border: 2px solid rgba(61,58,54,.56); border-radius: 999px 999px 8px 8px;
+        background: rgba(250,248,242,.55);
+      }
+      .radio::after {
+        content: ""; position: absolute; width: 42%; height: 32%; left: 12%; top: 36%;
+        background: repeating-linear-gradient(180deg, rgba(61,58,54,.7) 0 5px, transparent 5px 15px);
+      }
+      .envelopes { position: relative; min-height: 330px; }
+      .env {
+        position: absolute; width: min(78%, 330px); aspect-ratio: 1.55; border: 1px solid rgba(61,58,54,.16);
+        border-radius: 8px; box-shadow: 0 22px 44px rgba(81,61,39,.12);
+      }
+      .env::before, .env::after {
+        content: ""; position: absolute; inset: 0;
+        background:
+          linear-gradient(145deg, transparent 49.4%, rgba(61,58,54,.12) 50%, transparent 50.6%),
+          linear-gradient(215deg, transparent 49.4%, rgba(61,58,54,.12) 50%, transparent 50.6%);
+      }
+      .env.one { left: 4%; top: 18%; background: #d8edf1; transform: rotate(-7deg); }
+      .env.two { right: 2%; top: 4%; background: #f4d3dc; transform: rotate(6deg); }
+      .env.three { left: 22%; bottom: 2%; background: #f7df8b; transform: rotate(2deg); }
+      @media (max-width: 760px) {
+        .hero, .story-layout { grid-template-columns: 1fr; }
+        .links { display: none; }
+        section, .story-section { padding: 56px 0; min-height: auto; }
+        .story-visual { position: relative; top: auto; }
+        .dots, .scroll-cue { display: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <nav class="container">
+        <a class="brand" href="#"><span>5</span><span>午前5時に愛を込めて、</span></a>
+        <div class="links">
+          <a href="#profile">応接間</a><a href="#letters">書斎</a><a href="#books">本棚</a><a href="#radio">ラジオ</a><a href="#attic">屋根裏</a>
+        </div>
+      </nav>
+    </header>
+    <main>
+      <div class="dots"><a href="#top"></a><a href="#profile"></a><a href="#letters"></a><a href="#books"></a><a href="#radio"></a><a href="#attic"></a></div>
+      <div class="scroll-cue">scroll</div>
+      <section id="top" class="story-section">
+      <div class="container story-layout">
+        <div>
+          <p class="eyebrow">午前5時、まだ街が静かなころ</p>
+          <div class="story-index">01</div>
+          <h1 class="story-title">午前5時に<br />愛を込めて、</h1>
+          <p class="lead">ここは、左側の女が書いた手紙や、読んだ本の記録、30秒ほどの小さなラジオを置いている家です。</p>
+          <a class="button" href="#profile">手紙を読む</a>
+          <a class="button" href="#letters">書斎へ行く</a>
+        </div>
+        <div class="paper story-visual">
+          <div class="tape">a small morning letter</div>
+          <p>初めまして。大きな自己紹介を置くよりも、少しだけ手紙を読んでもらうような場所にしたいと思っています。</p>
+          <p>気が向いた部屋から、ゆっくり覗いていってください。封筒の色も、本棚のほこりも、そのまま置いてあります。</p>
+          <p style="text-align:right">左側の女</p>
+        </div>
+      </div>
+      </section>
+      <section id="profile" class="story-section">
+        <div class="container story-layout">
+          <div><p class="eyebrow">応接間</p><div class="story-index">02</div><h2 class="story-title">初めて訪れてくれたあなたへ</h2><p class="lead">福岡で暮らしています。手紙を書くこと、ネットサーフィン、読書、外に出ること。好きなことをひとつずつ集めているうちに、この家ができました。</p></div>
+          <div class="paper story-visual"><p>最近は、ミルクを飲んだときのほっとする感じや、歩くという行為が好きです。子どもたちと公園で追いかけっこをする時間も、暮らしの中の大事なページです。</p></div>
+        </div>
+      </section>
+      <section id="letters" class="story-section">
+        <div class="container story-layout">
+          <div><p class="eyebrow">書斎</p><div class="story-index">03</div><h2 class="story-title">書いた手紙たち</h2><p class="lead">noteに置いている文章を、手紙の束のように並べました。気になる封筒があれば、そっと開いてみてください。</p></div>
+          <div class="grid story-visual">
+          <a class="card" href="https://note.com/leftsidelady/n/n749fcf3b66a4"><div class="mark blue"></div><h3>左側の女、という生き方</h3><p class="small">名前に込めた距離感と、自分の立つ場所について。</p></a>
+          <a class="card" href="https://note.com/leftsidelady/n/n29bfd2c75cef"><div class="mark orange"></div><h3>私の夏が夏だった頃。</h3><p class="small">季節の記憶をそっとたぐるような一篇。</p></a>
+          <a class="card" href="https://note.com/leftsidelady/n/n7c0d890ec9cf"><div class="mark sage"></div><h3>寂しい人へ</h3><p class="small">寂しさを否定せず、隣に座るように書かれた文章です。</p></a>
+          </div>
+        </div>
+      </section>
+      <section id="books" class="story-section">
+        <div class="container story-layout">
+          <div><p class="eyebrow">本棚</p><div class="story-index">04</div><h2 class="story-title">読んだ本の記録</h2><p class="lead">好きな本は、読み終わったあとも本棚のどこかで静かに光っている気がします。</p></div>
+          <div class="grid story-visual">
+          <div class="card"><div class="mark yellow"></div><h3>100万回生きたねこ</h3><p class="small">ずっと大切にしたい絵本。切なくて愛おしいです。</p></div>
+          <div class="card"><div class="mark pink"></div><h3>博士の愛した数式</h3><p class="small">数字の美しさに気づかせてくれた本。</p></div>
+          <div class="card"><div class="mark blue"></div><h3>マチルダは小さな大天才</h3><p class="small">読書を楽しむきっかけをくれた、大好きなお話です。</p></div>
+          </div>
+        </div>
+      </section>
+      <section id="radio" class="story-section">
+        <div class="container story-layout">
+          <div><p class="eyebrow">ラジオ</p><div class="story-index">05</div><h2 class="story-title">30秒ラジオ</h2><p class="lead">GRAVITYで、30秒ほどの小さなラジオを配信しています。その日に考えたことや、最近気になっていることを短い声にしています。</p></div>
+          <div class="radio story-visual"></div>
+        </div>
+      </section>
+      <section id="attic" class="story-section">
+        <div class="container story-layout">
+          <div><p class="eyebrow">屋根裏部屋</p><div class="story-index">06</div><h2 class="story-title">インターネットで拾ったもの</h2><p class="lead">気になった言葉、好きなもの、日々の端っこにあった小さな発見。整理されすぎていないものを、そのまま置いておく場所です。</p></div>
+          <div class="envelopes story-visual"><div class="env one"></div><div class="env two"></div><div class="env three"></div></div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
