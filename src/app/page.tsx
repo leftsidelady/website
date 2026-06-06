@@ -99,6 +99,7 @@ export default function Home() {
           const Icon = room.icon;
           return (
             <section className="story-section" id={room.id} key={room.id}>
+              <DeskScraps />
               <div className="container story-layout">
                 <div>
                   <p className="story-kicker">{room.kicker}</p>
@@ -131,7 +132,11 @@ export default function Home() {
 function renderVisual(type: string) {
   if (type === "letter") {
     return (
-      <div className="paper-panel p-5 sm:p-8">
+      <div className="visual-collage">
+        <span className="desk-piece piece-pencil" aria-hidden="true" />
+        <span className="desk-piece piece-ring" aria-hidden="true" />
+        <span className="desk-piece piece-stamp" aria-hidden="true" />
+        <div className="paper-panel clutter-paper p-5 sm:p-8">
         <div className="relative grid gap-6 rounded-md bg-[#fffdf8]/80 p-6 sm:p-8">
           <div className="memo-tape w-fit">
             <Coffee aria-hidden size={17} />
@@ -149,16 +154,21 @@ function renderVisual(type: string) {
           </div>
           <p className="text-right text-sm text-[var(--muted)]">左側の女</p>
         </div>
+        </div>
       </div>
     );
   }
 
   if (type === "window") {
     return (
-      <div className="paper-panel window-card p-5">
+      <div className="visual-collage">
+        <span className="desk-piece piece-clip" aria-hidden="true" />
+        <span className="desk-piece piece-ticket" aria-hidden="true" />
+        <div className="paper-panel clutter-paper window-card p-5">
         <div className="window-scene">
           <div className="window-desk" />
           <div className="open-book" />
+        </div>
         </div>
       </div>
     );
@@ -166,7 +176,10 @@ function renderVisual(type: string) {
 
   if (type === "notes") {
     return (
-      <div className="grid gap-3">
+      <div className="visual-collage messy-stack">
+        <span className="desk-piece piece-washi" aria-hidden="true" />
+        <span className="desk-piece piece-ring" aria-hidden="true" />
+        <div className="grid gap-3">
         {notes.slice(0, 3).map((note, index) => {
           const accents = ["accent-blue", "accent-orange", "accent-sage"];
           return (
@@ -181,13 +194,17 @@ function renderVisual(type: string) {
             </Link>
           );
         })}
+        </div>
       </div>
     );
   }
 
   if (type === "books") {
     return (
-      <div className="grid gap-3">
+      <div className="visual-collage messy-stack">
+        <span className="desk-piece piece-bookmark" aria-hidden="true" />
+        <span className="desk-piece piece-pencil" aria-hidden="true" />
+        <div className="grid gap-3">
         {books.slice(0, 3).map((book, index) => {
           const accents = ["accent-yellow", "accent-pink", "accent-blue"];
           return (
@@ -202,20 +219,25 @@ function renderVisual(type: string) {
             </Link>
           );
         })}
+        </div>
       </div>
     );
   }
 
   if (type === "radio") {
     return (
-      <div className="grid place-items-center">
+      <div className="visual-collage grid place-items-center">
+        <span className="desk-piece piece-ticket" aria-hidden="true" />
+        <span className="desk-piece piece-ring" aria-hidden="true" />
         <div className="radio-shape" aria-label="水色のレトロラジオの装飾" />
       </div>
     );
   }
 
   return (
-    <div className="envelope-stack" aria-label="色とりどりの封筒">
+    <div className="visual-collage envelope-stack" aria-label="色とりどりの封筒">
+      <span className="desk-piece piece-clip" aria-hidden="true" />
+      <span className="desk-piece piece-washi" aria-hidden="true" />
       <div className="envelope one" />
       <div className="envelope two" />
       <div className="envelope three" />
@@ -228,6 +250,18 @@ function renderVisual(type: string) {
           まだきれいに名前をつけられないものほど、後から大切になる気がしています。
         </p>
       </div>
+    </div>
+  );
+}
+
+function DeskScraps() {
+  return (
+    <div className="desk-scraps" aria-hidden="true">
+      <span className="scrap scrap-note" />
+      <span className="scrap scrap-tape" />
+      <span className="scrap scrap-receipt" />
+      <span className="scrap scrap-dot" />
+      <span className="scrap scrap-line" />
     </div>
   );
 }
