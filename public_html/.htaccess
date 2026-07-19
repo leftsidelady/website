@@ -1,0 +1,10 @@
+Options -Indexes
+DirectoryIndex index.php
+
+RewriteEngine On
+RewriteCond %{HTTPS} !=on
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+<FilesMatch "^(\.env|database\.local\.php|composer\.(json|lock))$">
+  Require all denied
+</FilesMatch>

@@ -1,0 +1,47 @@
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import test from 'node:test';
+
+const read = (path) => readFile(new URL(`../${path}`, import.meta.url), 'utf8');
+
+test('PHP homepage uses safe output and the renamed bulletin board', async () => {
+  const [page, bootstrap, header] = await Promise.all([
+    read('public_html/index.php'), read('src/bootstrap.php'), read('src/views/header.php'),
+  ]);
+  assert.match(page, /'掲示板'/);
+  assert.doesNotMatch(page, /窓際の掲示板/);
+  assert.match(page, /h\(\$date\)/);
+  assert.match(bootstrap, /htmlspecialchars\(.+ENT_QUOTES \| ENT_SUBSTITUTE/s);
+  assert.match(header, /<meta charset="utf-8">/);
+  assert.match(header, /<html lang="ja">/);
+});
+
+test('secrets remain local and HTTPS is enforced', async () => {
+  const [ignore, example, htaccess] = await Promise.all([
+    read('.gitignore'), read('config/database.example.php'), read('public_html/.htaccess'),
+  ]);
+  assert.match(ignore, /config\/database\.local\.php/);
+  assert.match(example, /'password' => ''/);
+  assert.doesNotMatch(example, /password' => '[^']/);
+  assert.match(htaccess, /RewriteCond %\{HTTPS\} !=on/);
+  assert.match(htaccess, /https:\/\/%\{HTTP_HOST\}/);
+});
+
+test('window scene supports time periods, rain and reduced motion', async () => {
+  const [script, css] = await Promise.all([
+    read('public_html/assets/js/window.js'), read('public_html/assets/css/site.css'),
+  ]);
+  for (const period of ['morning', 'day', 'sunset', 'night']) assert.match(script, new RegExp(period));
+  assert.match(script, /is-raining/);
+  assert.match(css, /prefers-reduced-motion:reduce/);
+  assert.match(css, /data-period=night/);
+});
+
+test('database schema covers every planned persistent feature', async () => {
+  const schema = await read('database/schema.sql');
+  for (const table of ['admins', 'diary_entries', 'bbs_posts', 'museum_photos', 'photo_comments', 'note_cache']) {
+    assert.match(schema, new RegExp(`CREATE TABLE IF NOT EXISTS ${table}`));
+  }
+  assert.match(schema, /utf8mb4/);
+  assert.match(schema, /password_hash VARCHAR\(255\)/);
+});

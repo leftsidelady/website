@@ -1,98 +1,65 @@
-# vinext-starter
+# 左側の窓 / leftside - window
 
-A clean full-stack starter running on
-[vinext](https://github.com/cloudflare/vinext), with optional Cloudflare D1 and
-Drizzle support.
+個人サイト「左側の窓」のソースコードです。公開先はムームーサーバー、実行環境はPHP 8.4（モジュール版）とMySQL 8.4です。
 
-## Prerequisites
+## ディレクトリ
 
-- Node.js `>=22.13.0`
+- `public_html/` — Webで公開するファイル
+- `src/` — 表示部品とPHP共通処理
+- `config/` — データベース設定のひな型
+- `database/schema.sql` — 初期テーブル定義
+- `storage/uploads/` — 投稿画像（Git管理外）
+- `scripts/build-muumuu-package.sh` — FTPS転送用パッケージの作成
 
-## Quick Start
+## 本番用データベース設定
 
-```bash
-npm install
-npm run dev
-npm run build
+`config/database.example.php`を`config/database.local.php`として複製し、パスワードだけを入力します。`database.local.php`はGitの管理対象外です。
+
+```php
+'password' => 'ムームーサーバーで設定したパスワード',
 ```
 
-This starter does not use `wrangler.jsonc`.
+パスワードをGitHub、チャット、スクリーンショットへ載せないでください。
 
-## Included Shape
+## ムームーサーバーへの配置
 
-- edit site code under `app/`
-- `.openai/hosting.json` declares optional Sites D1 and R2 bindings
-- `vite.config.ts` simulates declared bindings for local development
-- `db/schema.ts` starts intentionally empty
-- `examples/d1/` contains an optional D1 example surface
-- `drizzle.config.ts` supports local migration generation when needed
+次のコマンドで`outputs/muumuu/`に転送用ファイルを作成します。
 
-## Workspace Auth Headers
-
-OpenAI workspace sites can read the current user's email from
-`oai-authenticated-user-email`.
-
-SIWC-authenticated workspace sites may also receive
-`oai-authenticated-user-full-name` when the user's SIWC profile has a non-empty
-`name` claim. The full-name value is percent-encoded UTF-8 and is accompanied by
-`oai-authenticated-user-full-name-encoding: percent-encoded-utf-8`.
-
-Treat the full name as optional and fall back to email when it is absent:
-
-```tsx
-import { headers } from "next/headers";
-
-export default async function Home() {
-  const requestHeaders = await headers();
-  const email = requestHeaders.get("oai-authenticated-user-email");
-  const encodedFullName = requestHeaders.get("oai-authenticated-user-full-name");
-  const fullName =
-    encodedFullName &&
-    requestHeaders.get("oai-authenticated-user-full-name-encoding") ===
-      "percent-encoded-utf-8"
-      ? decodeURIComponent(encodedFullName)
-      : null;
-
-  const displayName = fullName ?? email;
-  // ...
-}
+```sh
+sh scripts/build-muumuu-package.sh
 ```
 
-## Optional Dispatch-Owned ChatGPT Sign-In
+FTPSで`outputs/muumuu/web/`の中身を、サーバーの`/web/`へ転送します。
 
-Import the ready-to-use helpers from `app/chatgpt-auth.ts` when the site needs
-optional or required ChatGPT sign-in:
+```text
+outputs/muumuu/web/leftsidelady.com/  → /web/leftsidelady.com/
+outputs/muumuu/web/_leftwindow_app/  → /web/_leftwindow_app/
+```
 
-- Use `getChatGPTUser()` for optional signed-in UI.
-- Use `requireChatGPTUser(returnTo)` for server-rendered pages that should send
-  anonymous visitors through Sign in with ChatGPT.
-- Use `chatGPTSignInPath(returnTo)` and `chatGPTSignOutPath(returnTo)` for
-  browser links or actions.
-- Pass a same-origin relative `returnTo` path for the destination after sign-in
-  or sign-out. The helper validates and safely encodes it.
-- Mark protected pages with `export const dynamic = "force-dynamic"` because
-  they depend on per-request identity headers.
+`_leftwindow_app`は公開フォルダの外に置くため、設定とアップロード元画像をWebから直接参照されません。
 
-Dispatch owns `/signin-with-chatgpt`, `/signout-with-chatgpt`, `/callback`, the
-OAuth cookies, and identity header injection. Do not implement app routes for
-those reserved paths. Routes that do not import and call the helper remain
-anonymous-compatible.
+## 現在の実装範囲
 
-SIWC establishes identity only; it does not prove workspace membership. Use the
-Sites hosting platform's access policy controls for workspace-wide restrictions,
-or enforce explicit server-side membership or allowlist checks.
+- トップページとレスポンシブ表示
+- シンプルな線画の窓
+- 端末時刻による朝・昼・夕方・夜の切り替え
+- 日付に基づき、ときどき表示される雨
+- MySQL初期スキーマ
+- 本番パスワードをGit管理から除外する設定
 
-Use SIWC for account pages, user-specific dashboards, saved records, and write
-actions tied to the current ChatGPT user. Leave public content anonymous.
+ダイアリー、掲示板、ミュージアム、管理画面、note自動取得は次の実装段階です。
 
-## Useful Commands
+## 確認
 
-- `npm run dev`: start local development
-- `npm run build`: verify the vinext build output
-- `npm test`: build the starter and verify its rendered loading skeleton
-- `npm run db:generate`: generate Drizzle migrations after schema changes
+PHPがインストールされた環境では次を実行します。
 
-## Learn More
+```sh
+find public_html src config -name '*.php' -exec php -l {} \;
+php -S 127.0.0.1:8080 -t public_html
+```
 
-- [vinext Documentation](https://github.com/cloudflare/vinext)
-- [Drizzle D1 Guide](https://orm.drizzle.team/docs/get-started/d1-new)
+リポジトリの構造テストは次で実行できます。
+
+```sh
+node --test tests/php-site-structure.test.mjs
+```
