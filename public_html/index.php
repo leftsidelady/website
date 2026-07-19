@@ -32,7 +32,7 @@ require $appRoot . '/src/views/header.php';
   <section class="hero" aria-labelledby="hero-title">
     <div class="hero-copy">
       <p class="eyebrow">WELCOME TO MY PERSONAL WEB SITE</p>
-      <h1 id="hero-title">インターネットの左側に、<br>小さな窓をひらきました。</h1>
+      <h1 id="hero-title">左側の女が<br>窓をひらいています。</h1>
       <p class="intro">左側の女が、文章を書いたり、日記をつけたり、写真を並べたりしています。たまに窓を開けて、誰かと話すための場所です。</p>
       <a class="enter-link" href="#updates">中をのぞく <span aria-hidden="true">→</span></a>
     </div>

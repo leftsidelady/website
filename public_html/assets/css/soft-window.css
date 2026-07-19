@@ -1,0 +1,24 @@
+/* A gentler version of the same spare, hand-drawn window. */
+.window-scene {
+  border-radius: 22px;
+  box-shadow: 7px 9px 0 #bac6bd;
+}
+
+.weather {
+  border-radius: 15px 15px 10px 10px;
+}
+
+.window-line.vertical,
+.window-line.horizontal {
+  border-radius: 6px;
+}
+
+.sill {
+  left: 7px;
+  right: 7px;
+  border-radius: 8px;
+}
+
+.cup {
+  border-radius: 4px 4px 10px 10px;
+}

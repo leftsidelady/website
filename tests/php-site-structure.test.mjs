@@ -10,10 +10,22 @@ test('PHP homepage uses safe output and the renamed bulletin board', async () =>
   ]);
   assert.match(page, /'掲示板'/);
   assert.doesNotMatch(page, /窓際の掲示板/);
+  assert.match(page, /左側の女が<br>窓をひらいています。/);
   assert.match(page, /h\(\$date\)/);
   assert.match(bootstrap, /htmlspecialchars\(.+ENT_QUOTES \| ENT_SUBSTITUTE/s);
   assert.match(header, /<meta charset="utf-8">/);
   assert.match(header, /<html lang="ja">/);
+});
+
+test('the window uses gentle rounded edges', async () => {
+  const [header, softWindow] = await Promise.all([
+    read('src/views/header.php'),
+    read('public_html/assets/css/soft-window.css'),
+  ]);
+  assert.match(header, /soft-window\.css/);
+  assert.match(softWindow, /\.window-scene[\s\S]*border-radius: 22px/);
+  assert.match(softWindow, /\.weather[\s\S]*border-radius/);
+  assert.match(softWindow, /\.sill[\s\S]*border-radius/);
 });
 
 test('secrets remain local and HTTPS is enforced', async () => {

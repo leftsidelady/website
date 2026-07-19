@@ -69,8 +69,8 @@ export default function Home() {
               <div className="hero-copy">
                 <p className="eyebrow">WELCOME TO MY PERSONAL WEB SITE</p>
                 <h1 id="hero-title">
-                  インターネットの左側に、
-                  <br />小さな窓をひらきました。
+                  左側の女が
+                  <br />窓をひらいています。
                 </h1>
                 <p className="intro">
                   左側の女が、文章を書いたり、日記をつけたり、

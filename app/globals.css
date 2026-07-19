@@ -154,3 +154,10 @@ footer a { color: var(--blue); }
   html { scroll-behavior: auto; }
   * { transition: none !important; }
 }
+
+/* Keep the window spare, while softening the hard rectangular edges. */
+.window-scene { border-radius: 22px; }
+.sky { border-radius: 12px; }
+.window-frame.vertical, .window-frame.horizontal { border-radius: 6px; }
+.sill { left: 4px; right: 4px; border-radius: 8px; }
+.cup { border-radius: 4px 4px 10px 10px; }

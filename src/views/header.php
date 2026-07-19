@@ -8,6 +8,7 @@
   <meta name="theme-color" content="#f4f0e7">
   <title><?= h($pageTitle ?? '左側の窓') ?></title>
   <link rel="stylesheet" href="/assets/css/site.css?v=1">
+  <link rel="stylesheet" href="/assets/css/soft-window.css?v=1">
   <script src="/assets/js/window.js?v=1" defer></script>
 </head>
 <body>
