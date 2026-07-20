@@ -9,6 +9,7 @@
   <title><?= h($pageTitle ?? '左側の窓') ?></title>
   <link rel="stylesheet" href="/assets/css/site.css?v=1">
   <link rel="stylesheet" href="/assets/css/soft-window.css?v=1">
+  <link rel="stylesheet" href="/assets/css/inner-pages.css?v=1">
   <script src="/assets/js/window.js?v=1" defer></script>
 </head>
 <body>
@@ -26,7 +27,8 @@
           <p class="nav-label">MENU</p>
           <ul class="nav-list">
             <?php foreach ($menuItems as [$number, $label, $detail, $href]): ?>
-              <li><a href="<?= h($href) ?>"><span><?= h($number) ?></span><strong><?= h($label) ?><small><?= h($detail) ?></small></strong></a></li>
+              <?php $isCurrent = ($activePath ?? '') === $href; ?>
+              <li><a href="<?= h($href) ?>"<?= $isCurrent ? ' class="is-current" aria-current="page"' : '' ?>><span><?= h($number) ?></span><strong><?= h($label) ?><small><?= h($detail) ?></small></strong></a></li>
             <?php endforeach; ?>
           </ul>
         </nav>

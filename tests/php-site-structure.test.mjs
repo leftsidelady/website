@@ -8,8 +8,8 @@ test('PHP homepage uses safe output and the renamed bulletin board', async () =>
   const [page, bootstrap, header] = await Promise.all([
     read('public_html/index.php'), read('src/bootstrap.php'), read('src/views/header.php'),
   ]);
-  assert.match(page, /'掲示板'/);
-  assert.doesNotMatch(page, /窓際の掲示板/);
+  assert.match(bootstrap, /'掲示板'/);
+  assert.doesNotMatch(page + bootstrap, /窓際の掲示板/);
   assert.match(page, /左側の女が<br>窓をひらいています。/);
   assert.match(page, /h\(\$date\)/);
   assert.match(bootstrap, /htmlspecialchars\(.+ENT_QUOTES \| ENT_SUBSTITUTE/s);
@@ -56,4 +56,24 @@ test('database schema covers every planned persistent feature', async () => {
   }
   assert.match(schema, /utf8mb4/);
   assert.match(schema, /password_hash VARCHAR\(255\)/);
+});
+
+test('every navigation destination has a PHP page', async () => {
+  const routes = ['profile', 'writing', 'diary', 'bbs', 'links', 'museum', 'about'];
+  for (const route of routes) {
+    const page = await read(`public_html/${route}/index.php`);
+    assert.match(page, /basic-page\.php/);
+    assert.match(page, new RegExp(`activePath = '/${route}/'`));
+  }
+});
+
+test('inner pages share accessible navigation and responsive styles', async () => {
+  const [bootstrap, header, template, css] = await Promise.all([
+    read('src/bootstrap.php'), read('src/views/header.php'),
+    read('src/views/basic-page.php'), read('public_html/assets/css/inner-pages.css'),
+  ]);
+  assert.match(bootstrap, /function site_menu_items/);
+  assert.match(header, /aria-current="page"/);
+  assert.match(template, /<main class="content inner-content" id="top">/);
+  assert.match(css, /@media \(max-width: 580px\)/);
 });

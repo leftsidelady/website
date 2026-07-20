@@ -1,0 +1,77 @@
+.nav-list a.is-current {
+  padding-left: 8px;
+  background: rgba(75, 101, 123, 0.1);
+}
+
+.inner-content {
+  min-height: 760px;
+}
+
+.status-line a {
+  color: var(--blue);
+  text-underline-offset: 3px;
+}
+
+.page-intro {
+  min-height: 300px;
+  padding: 68px 64px 58px;
+  border-bottom: 1px solid var(--line);
+}
+
+.page-intro h1 {
+  margin: 0;
+  font: 500 clamp(38px, 5vw, 64px) / 1.4 "Yu Mincho", serif;
+  letter-spacing: 0.04em;
+}
+
+.page-intro > p:last-child {
+  max-width: 620px;
+  margin: 25px 0 0;
+  color: #605f5a;
+  font: 14px/2.1 "Yu Mincho", serif;
+}
+
+.page-sections {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.page-section {
+  min-height: 245px;
+  padding: 42px 48px;
+  border-bottom: 1px solid var(--line);
+}
+
+.page-section:nth-child(odd) {
+  border-right: 1px solid var(--line);
+}
+
+.page-section.has-accent {
+  background: #e9efea;
+}
+
+.page-section h2 {
+  margin: 0 0 17px;
+  font: 500 25px/1.5 "Yu Mincho", serif;
+}
+
+.page-section p:not(.card-kicker) {
+  margin: 0 0 13px;
+  color: #62615c;
+  font: 13px/1.9 "Yu Mincho", serif;
+}
+
+.page-link {
+  display: inline-block;
+  margin-top: 10px;
+  color: var(--blue);
+  font-size: 12px;
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 580px) {
+  .page-intro { min-height: 0; padding: 46px 24px 40px; }
+  .page-intro h1 { font-size: 38px; }
+  .page-sections { grid-template-columns: 1fr; }
+  .page-section, .page-section:nth-child(odd) { min-height: 0; padding: 34px 25px; border-right: 0; }
+}

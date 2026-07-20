@@ -8,6 +8,19 @@ function h(string $value): string
     return htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 }
 
+function site_menu_items(): array
+{
+    return [
+        ['01', '左側の女', '自己紹介', '/profile/'],
+        ['02', '書いたやつ', 'noteの記事', '/writing/'],
+        ['03', 'ダイアリー', 'ひとりごと', '/diary/'],
+        ['04', '掲示板', '訪問者の書き込み', '/bbs/'],
+        ['05', 'リンク', '好きなwebサイト', '/links/'],
+        ['06', 'ミュージアム', '写真置き場', '/museum/'],
+        ['07', 'このサイトについて', 'サイト概要', '/about/'],
+    ];
+}
+
 function app_config(): array
 {
     static $config;

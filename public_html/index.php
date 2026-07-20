@@ -10,15 +10,7 @@ $updates = [
     ['2026.07.14', '「左側の窓」という名前を決めました。', false],
 ];
 
-$menuItems = [
-    ['01', '左側の女', '自己紹介', '/profile/'],
-    ['02', '書いたやつ', 'noteの記事', '/writing/'],
-    ['03', 'ダイアリー', 'ひとりごと', '/diary/'],
-    ['04', '掲示板', '訪問者の書き込み', '/bbs/'],
-    ['05', 'リンク', '好きなwebサイト', '/links/'],
-    ['06', 'ミュージアム', '写真置き場', '/museum/'],
-    ['07', 'このサイトについて', 'サイト概要', '/about/'],
-];
+$menuItems = site_menu_items();
 
 $pageTitle = '左側の窓｜leftside - window';
 require $appRoot . '/src/views/header.php';
