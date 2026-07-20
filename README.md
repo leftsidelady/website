@@ -38,6 +38,22 @@ outputs/muumuu/web/_leftwindow_app/  → /web/_leftwindow_app/
 
 `_leftwindow_app`は公開フォルダの外に置くため、設定とアップロード元画像をWebから直接参照されません。
 
+## GitHub Actionsによる監査と公開
+
+GitHubの`production` Environmentに、次のSecretsを登録します。
+
+```text
+HETEML_FTP_HOST
+HETEML_FTP_USERNAME
+HETEML_FTP_PASSWORD
+```
+
+最初に`Audit heteml server`を手動実行し、サーバー内のファイル一覧を確認します。監査結果は14日間のArtifactとして保存されます。
+
+監査後に`Deploy to heteml`を手動実行します。このワークフローはテスト成功後、`public_html/`を公開フォルダへ、`src/`を非公開アプリケーションフォルダへ同期し、全公開URLがHTTP 200を返すことを確認します。
+
+`config/`と`storage/`は自動同期の対象外です。本番データベース設定と投稿画像をGitHubの内容で上書きしません。初回確認が完了するまでは、pushによる自動実行を有効にしません。
+
 ## 現在の実装範囲
 
 - トップページとレスポンシブ表示

@@ -1,0 +1,67 @@
+name: Deploy to heteml
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: heteml-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Test, deploy and verify
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Run tests
+        run: npm ci && npm test
+
+      - name: Install FTPS client
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+
+      - name: Confirm required secrets
+        env:
+          FTP_HOST: ${{ secrets.HETEML_FTP_HOST }}
+          FTP_USER: ${{ secrets.HETEML_FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.HETEML_FTP_PASSWORD }}
+        run: |
+          test -n "$FTP_HOST"
+          test -n "$FTP_USER"
+          test -n "$FTP_PASSWORD"
+
+      - name: Deploy public files and private application code
+        env:
+          FTP_HOST: ${{ secrets.HETEML_FTP_HOST }}
+          FTP_USER: ${{ secrets.HETEML_FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.HETEML_FTP_PASSWORD }}
+        run: |
+          lftp -u "$FTP_USER","$FTP_PASSWORD" "$FTP_HOST" <<'LFTP'
+          set ftp:ssl-force true
+          set ftp:ssl-protect-data true
+          set ssl:verify-certificate true
+          set net:max-retries 2
+          mirror --reverse --delete --verbose --exclude-glob .well-known/** public_html/ /web/leftsidelady.com/
+          mirror --reverse --delete --verbose src/ /web/_leftwindow_app/src/
+          bye
+          LFTP
+
+      - name: Verify published pages
+        run: |
+          for path in / /profile/ /writing/ /diary/ /bbs/ /links/ /museum/ /about/; do
+            code=$(curl --silent --show-error --location --output /dev/null --write-out '%{http_code}' "https://leftsidelady.com${path}")
+            echo "$code https://leftsidelady.com${path}"
+            test "$code" = "200"
+          done
+

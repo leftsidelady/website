@@ -1,0 +1,57 @@
+name: Audit heteml server
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    name: Read remote file inventory
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: Install FTPS client
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+
+      - name: Confirm required secrets
+        env:
+          FTP_HOST: ${{ secrets.HETEML_FTP_HOST }}
+          FTP_USER: ${{ secrets.HETEML_FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.HETEML_FTP_PASSWORD }}
+        run: |
+          test -n "$FTP_HOST"
+          test -n "$FTP_USER"
+          test -n "$FTP_PASSWORD"
+
+      - name: Collect remote inventory
+        env:
+          FTP_HOST: ${{ secrets.HETEML_FTP_HOST }}
+          FTP_USER: ${{ secrets.HETEML_FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.HETEML_FTP_PASSWORD }}
+        run: |
+          mkdir -p audit
+          lftp -u "$FTP_USER","$FTP_PASSWORD" "$FTP_HOST" <<'LFTP'
+          set ftp:ssl-force true
+          set ftp:ssl-protect-data true
+          set ssl:verify-certificate true
+          cls -laR /web/leftsidelady.com > audit/public-files.txt
+          cls -laR /web/_leftwindow_app > audit/private-files.txt
+          bye
+          LFTP
+
+      - name: Show inventory
+        run: |
+          echo '--- /web/leftsidelady.com ---'
+          cat audit/public-files.txt
+          echo '--- /web/_leftwindow_app ---'
+          cat audit/private-files.txt
+
+      - name: Save inventory
+        uses: actions/upload-artifact@v4
+        with:
+          name: heteml-file-inventory
+          path: audit/
+          retention-days: 14
+
