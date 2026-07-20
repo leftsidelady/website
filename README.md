@@ -54,6 +54,8 @@ HETEML_FTP_PASSWORD
 
 `config/`と`storage/`は自動同期の対象外です。本番データベース設定と投稿画像をGitHubの内容で上書きしません。初回確認が完了するまでは、pushによる自動実行を有効にしません。
 
+初回監査で確認した旧配置の重複（非公開フォルダ直下の`bootstrap.php`、`css/`、`js/`、`uploads/`、`views/`）は、デプロイ時に削除します。正規配置は`src/`と`storage/uploads/`です。
+
 ## 現在の実装範囲
 
 - トップページとレスポンシブ表示

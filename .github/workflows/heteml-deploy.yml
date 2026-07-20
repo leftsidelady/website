@@ -55,6 +55,11 @@ jobs:
           set net:max-retries 2
           mirror --reverse --delete --verbose --exclude-glob .well-known/** public_html/ /web/leftsidelady.com/
           mirror --reverse --delete --verbose src/ /web/_leftwindow_app/src/
+          rm -f /web/_leftwindow_app/bootstrap.php
+          rm -rf /web/_leftwindow_app/css
+          rm -rf /web/_leftwindow_app/js
+          rm -rf /web/_leftwindow_app/uploads
+          rm -rf /web/_leftwindow_app/views
           bye
           LFTP
 
