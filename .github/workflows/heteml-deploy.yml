@@ -48,6 +48,7 @@ jobs:
           FTP_PASSWORD: ${{ secrets.HETEML_FTP_PASSWORD }}
         run: |
           lftp -u "$FTP_USER","$FTP_PASSWORD" "$FTP_HOST" <<'LFTP'
+          set cmd:fail-exit true
           set ftp:ssl-force true
           set ftp:ssl-protect-data true
           set ssl:verify-certificate true
@@ -64,4 +65,3 @@ jobs:
             echo "$code https://leftsidelady.com${path}"
             test "$code" = "200"
           done
-

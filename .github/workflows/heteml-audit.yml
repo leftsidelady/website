@@ -33,13 +33,17 @@ jobs:
         run: |
           mkdir -p audit
           lftp -u "$FTP_USER","$FTP_PASSWORD" "$FTP_HOST" <<'LFTP'
+          set cmd:fail-exit true
           set ftp:ssl-force true
           set ftp:ssl-protect-data true
           set ssl:verify-certificate true
-          cls -laR /web/leftsidelady.com > audit/public-files.txt
-          cls -laR /web/_leftwindow_app > audit/private-files.txt
+          find /web/leftsidelady.com > audit/public-files.txt
+          find /web/_leftwindow_app > audit/private-files.txt
           bye
           LFTP
+
+          test -s audit/public-files.txt
+          test -s audit/private-files.txt
 
       - name: Show inventory
         run: |
@@ -54,4 +58,3 @@ jobs:
           name: heteml-file-inventory
           path: audit/
           retention-days: 14
-
