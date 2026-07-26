@@ -56,6 +56,10 @@ HETEML_FTP_PASSWORD
 
 初回監査で確認した旧配置の重複（非公開フォルダ直下の`bootstrap.php`、`css/`、`js/`、`uploads/`、`views/`）は、デプロイ時に削除します。正規配置は`src/`と`storage/uploads/`です。
 
+ダイアリー機能を利用する場合は、同じEnvironmentへ`HETEML_DB_PASSWORD`と`LEFTWINDOW_ADMIN_PASSWORD`も登録します。デプロイ時に本番専用のDB設定、テーブル、管理者`leftsidelady`が作成されます。セットアップ用の一時ファイルは初期化直後に削除され、管理者パスワードそのものは保存されません。
+
+管理画面は`https://leftsidelady.com/admin/`です。デプロイのたびに管理者のパスワードハッシュは`LEFTWINDOW_ADMIN_PASSWORD`の内容へ更新されます。
+
 ## 現在の実装範囲
 
 - トップページとレスポンシブ表示

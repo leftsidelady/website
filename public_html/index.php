@@ -5,6 +5,19 @@ $projectRoot = dirname(__DIR__);
 $appRoot = is_dir($projectRoot . '/src') ? $projectRoot : $projectRoot . '/_leftwindow_app';
 require $appRoot . '/src/bootstrap.php';
 
+$latestDiary = null;
+try {
+    $latestDiary = db()->query(
+        "SELECT body, published_at
+         FROM diary_entries
+         WHERE status = 'published' AND published_at <= NOW()
+         ORDER BY published_at DESC, id DESC
+         LIMIT 1"
+    )->fetch() ?: null;
+} catch (Throwable $exception) {
+    error_log($exception->getMessage());
+}
+
 $updates = [
     ['2026.07.19', 'ムームーサーバーで、この場所をつくり直しています。', true],
     ['2026.07.14', '「左側の窓」という名前を決めました。', false],
@@ -64,8 +77,13 @@ require $appRoot . '/src/views/header.php';
     </article>
     <article class="room-card diary-card">
       <p class="card-kicker">LATEST DIARY</p><h2>ダイアリー</h2>
-      <blockquote>ひとりだけの、小さなタイムライン。準備中です。</blockquote>
-      <span class="coming-soon">under construction</span>
+      <?php if ($latestDiary): ?>
+        <blockquote><?= nl2br(h((string) $latestDiary['body'])) ?></blockquote>
+        <a href="/diary/">続きをのぞく →</a>
+      <?php else: ?>
+        <blockquote>ひとりだけの、小さなタイムライン。最初のひとことを準備しています。</blockquote>
+        <a href="/diary/">ダイアリーへ →</a>
+      <?php endif; ?>
     </article>
     <article class="room-card small-card">
       <p class="card-kicker">BULLETIN BOARD</p><h2>掲示板</h2>

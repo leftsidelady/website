@@ -3,6 +3,9 @@ declare(strict_types=1);
 
 date_default_timezone_set('Asia/Tokyo');
 
+require_once __DIR__ . '/database.php';
+require_once __DIR__ . '/auth.php';
+
 function h(string $value): string
 {
     return htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
@@ -34,4 +37,19 @@ function app_config(): array
         : require dirname(__DIR__) . '/config/database.example.php';
 
     return $config;
+}
+
+function redirect(string $path): never
+{
+    header('Location: ' . $path, true, 303);
+    exit;
+}
+
+function format_japanese_datetime(?string $value): string
+{
+    if (!$value) {
+        return '';
+    }
+
+    return (new DateTimeImmutable($value))->format('Y.m.d H:i');
 }

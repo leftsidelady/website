@@ -59,12 +59,37 @@ test('database schema covers every planned persistent feature', async () => {
 });
 
 test('every navigation destination has a PHP page', async () => {
-  const routes = ['profile', 'writing', 'diary', 'bbs', 'links', 'museum', 'about'];
+  const routes = ['profile', 'writing', 'bbs', 'links', 'museum', 'about'];
   for (const route of routes) {
     const page = await read(`public_html/${route}/index.php`);
     assert.match(page, /basic-page\.php/);
     assert.match(page, new RegExp(`activePath = '/${route}/'`));
   }
+});
+
+test('diary has a public timeline and an authenticated owner workflow', async () => {
+  const [diary, admin, auth, database, workflow] = await Promise.all([
+    read('public_html/diary/index.php'),
+    read('public_html/admin/diary/index.php'),
+    read('src/auth.php'),
+    read('src/database.php'),
+    read('.github/workflows/heteml-deploy.yml'),
+  ]);
+  assert.match(diary, /FROM diary_entries/);
+  assert.match(diary, /status = 'published'/);
+  assert.match(admin, /require_admin\(\)/);
+  assert.match(admin, /verify_csrf_token/);
+  assert.match(admin, /INSERT INTO diary_entries/);
+  assert.match(admin, /UPDATE diary_entries/);
+  assert.match(admin, /DELETE FROM diary_entries/);
+  assert.match(auth, /password_verify/);
+  assert.match(auth, /session_regenerate_id\(true\)/);
+  assert.match(auth, /'httponly' => true/);
+  assert.match(auth, /'samesite' => 'Strict'/);
+  assert.match(database, /PDO::ATTR_EMULATE_PREPARES => false/);
+  assert.match(workflow, /HETEML_DB_PASSWORD/);
+  assert.match(workflow, /LEFTWINDOW_ADMIN_PASSWORD/);
+  assert.match(workflow, /X-Leftwindow-Setup/);
 });
 
 test('inner pages share accessible navigation and responsive styles', async () => {

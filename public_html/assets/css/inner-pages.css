@@ -69,9 +69,63 @@
   text-underline-offset: 4px;
 }
 
+.diary-intro {
+  min-height: 255px;
+}
+
+.diary-timeline {
+  max-width: 720px;
+  padding: 54px 64px 80px;
+}
+
+.diary-entry {
+  position: relative;
+  margin-left: 10px;
+  padding: 0 0 44px 32px;
+  border-left: 1px solid var(--line);
+}
+
+.diary-entry::before {
+  position: absolute;
+  top: 4px;
+  left: -5px;
+  width: 9px;
+  height: 9px;
+  border: 1px solid #657765;
+  border-radius: 50%;
+  background: #e9efea;
+  content: "";
+}
+
+.diary-entry time {
+  display: block;
+  margin-bottom: 12px;
+  color: #77756f;
+  font-size: 11px;
+  letter-spacing: .08em;
+}
+
+.diary-body {
+  font: 14px/2 "Yu Mincho", serif;
+  overflow-wrap: anywhere;
+}
+
+.diary-entry img {
+  display: block;
+  max-width: 100%;
+  margin-top: 18px;
+  border-radius: 8px;
+}
+
+.empty-state {
+  color: #6f6e69;
+  font: 14px/2 "Yu Mincho", serif;
+}
+
 @media (max-width: 580px) {
   .page-intro { min-height: 0; padding: 46px 24px 40px; }
   .page-intro h1 { font-size: 38px; }
   .page-sections { grid-template-columns: 1fr; }
   .page-section, .page-section:nth-child(odd) { min-height: 0; padding: 34px 25px; border-right: 0; }
+  .diary-timeline { padding: 38px 24px 58px; }
 }

@@ -26,7 +26,10 @@ jobs:
           cache: npm
 
       - name: Run tests
-        run: npm ci && npm test
+        run: |
+          npm ci
+          npm test
+          while IFS= read -r file; do php -l "$file"; done < <(find public_html src scripts config -name '*.php' -type f)
 
       - name: Install FTPS client
         run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
@@ -36,18 +39,35 @@ jobs:
           FTP_HOST: ${{ secrets.HETEML_FTP_HOST }}
           FTP_USER: ${{ secrets.HETEML_FTP_USERNAME }}
           FTP_PASSWORD: ${{ secrets.HETEML_FTP_PASSWORD }}
+          DB_PASSWORD: ${{ secrets.HETEML_DB_PASSWORD }}
+          ADMIN_PASSWORD: ${{ secrets.LEFTWINDOW_ADMIN_PASSWORD }}
         run: |
           test -n "$FTP_HOST"
           test -n "$FTP_USER"
           test -n "$FTP_PASSWORD"
+          test -n "$DB_PASSWORD"
+          test -n "$ADMIN_PASSWORD"
+
+      - name: Prepare private production configuration
+        env:
+          HETEML_DB_PASSWORD: ${{ secrets.HETEML_DB_PASSWORD }}
+          LEFTWINDOW_ADMIN_PASSWORD: ${{ secrets.LEFTWINDOW_ADMIN_PASSWORD }}
+          LEFTWINDOW_CONFIG_OUTPUT: ${{ runner.temp }}/leftwindow-config
+        run: |
+          LEFTWINDOW_SETUP_TOKEN=$(openssl rand -hex 32)
+          echo "::add-mask::$LEFTWINDOW_SETUP_TOKEN"
+          echo "LEFTWINDOW_SETUP_TOKEN=$LEFTWINDOW_SETUP_TOKEN" >> "$GITHUB_ENV"
+          export LEFTWINDOW_SETUP_TOKEN
+          php scripts/create-production-config.php
 
       - name: Deploy public files and private application code
         env:
           FTP_HOST: ${{ secrets.HETEML_FTP_HOST }}
           FTP_USER: ${{ secrets.HETEML_FTP_USERNAME }}
           FTP_PASSWORD: ${{ secrets.HETEML_FTP_PASSWORD }}
+          CONFIG_OUTPUT: ${{ runner.temp }}/leftwindow-config
         run: |
-          lftp -u "$FTP_USER","$FTP_PASSWORD" "$FTP_HOST" <<'LFTP'
+          lftp -u "$FTP_USER","$FTP_PASSWORD" "$FTP_HOST" <<LFTP
           set cmd:fail-exit true
           set ftp:ssl-force true
           set ftp:ssl-protect-data true
@@ -55,6 +75,9 @@ jobs:
           set net:max-retries 2
           mirror --reverse --delete --verbose --exclude-glob .well-known/** public_html/ /web/leftsidelady.com/
           mirror --reverse --delete --verbose src/ /web/_leftwindow_app/src/
+          mirror --reverse --delete --verbose database/ /web/_leftwindow_app/database/
+          put "$CONFIG_OUTPUT/database.local.php" -o /web/_leftwindow_app/config/database.local.php
+          put "$CONFIG_OUTPUT/setup.local.php" -o /web/_leftwindow_app/config/setup.local.php
           rm -f /web/_leftwindow_app/bootstrap.php
           rm -rf /web/_leftwindow_app/css
           rm -rf /web/_leftwindow_app/js
@@ -63,9 +86,16 @@ jobs:
           bye
           LFTP
 
+      - name: Initialize database and administrator
+        run: |
+          response=$(curl --silent --show-error --fail \
+            --header "X-Leftwindow-Setup: $LEFTWINDOW_SETUP_TOKEN" \
+            https://leftsidelady.com/admin/setup/)
+          test "$response" = "SETUP_OK"
+
       - name: Verify published pages
         run: |
-          for path in / /profile/ /writing/ /diary/ /bbs/ /links/ /museum/ /about/; do
+          for path in / /profile/ /writing/ /diary/ /bbs/ /links/ /museum/ /about/ /admin/login/; do
             code=$(curl --silent --show-error --location --output /dev/null --write-out '%{http_code}' "https://leftsidelady.com${path}")
             echo "$code https://leftsidelady.com${path}"
             test "$code" = "200"
