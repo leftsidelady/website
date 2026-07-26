@@ -73,6 +73,99 @@
   min-height: 255px;
 }
 
+.diary-composer {
+  margin: 42px 64px 0;
+  padding: 28px;
+  border: 1px solid #8d998e;
+  border-radius: 16px;
+  background: #e9efea;
+  box-shadow: 5px 6px 0 rgba(75, 101, 88, .12);
+}
+
+.diary-composer-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  align-items: end;
+  margin-bottom: 20px;
+}
+
+.diary-composer h2 {
+  margin: 4px 0 0;
+  font: 500 24px/1.5 "Yu Mincho", serif;
+}
+
+.diary-composer-heading a {
+  color: var(--blue);
+  font-size: 12px;
+  text-underline-offset: 3px;
+}
+
+.diary-composer label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+.diary-composer textarea {
+  display: block;
+  width: 100%;
+  padding: 15px 17px;
+  border: 1px solid #92978f;
+  border-radius: 10px;
+  color: var(--ink);
+  background: #fffdf7;
+  font: 14px/1.9 "Yu Mincho", serif;
+  resize: vertical;
+}
+
+.diary-composer-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-top: 14px;
+}
+
+.diary-composer-actions small {
+  color: #696c66;
+  font-size: 11px;
+}
+
+.diary-composer button {
+  padding: 9px 18px;
+  border: 1px solid #496251;
+  border-radius: 999px;
+  color: #fff;
+  background: #587360;
+  font: 12px "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  cursor: pointer;
+}
+
+.diary-composer button:hover,
+.diary-composer button:focus-visible {
+  background: #405947;
+}
+
+.inline-message {
+  margin: 0 0 16px;
+  padding: 10px 13px;
+  border-radius: 8px;
+  font-size: 12px;
+}
+
+.inline-message.is-error {
+  color: #722f2b;
+  background: #f1deda;
+}
+
+.inline-message.is-success {
+  color: #31583b;
+  background: #d7e6d8;
+}
+
 .diary-timeline {
   max-width: 720px;
   padding: 54px 64px 80px;
@@ -127,5 +220,8 @@
   .page-intro h1 { font-size: 38px; }
   .page-sections { grid-template-columns: 1fr; }
   .page-section, .page-section:nth-child(odd) { min-height: 0; padding: 34px 25px; border-right: 0; }
+  .diary-composer { margin: 28px 20px 0; padding: 22px 18px; }
+  .diary-composer-heading, .diary-composer-actions { align-items: flex-start; flex-direction: column; }
+  .diary-composer-actions button { align-self: flex-end; }
   .diary-timeline { padding: 38px 24px 58px; }
 }

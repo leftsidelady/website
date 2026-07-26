@@ -77,6 +77,11 @@ test('diary has a public timeline and an authenticated owner workflow', async ()
   ]);
   assert.match(diary, /FROM diary_entries/);
   assert.match(diary, /status = 'published'/);
+  assert.match(diary, /if \(\$admin\)/);
+  assert.match(diary, /require_admin\(\)/);
+  assert.match(diary, /verify_csrf_token/);
+  assert.match(diary, /OWNER'S QUICK POST/);
+  assert.match(diary, /INSERT INTO diary_entries/);
   assert.match(admin, /require_admin\(\)/);
   assert.match(admin, /verify_csrf_token/);
   assert.match(admin, /INSERT INTO diary_entries/);
