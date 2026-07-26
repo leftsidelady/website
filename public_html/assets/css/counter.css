@@ -1,0 +1,46 @@
+.kiriban-message {
+  margin: 8px 0 0;
+  padding: 8px 6px;
+  border: 1px dotted var(--orange);
+  color: #7d4c38;
+  background: #fff8e7;
+  font: 10px/1.7 "Yu Mincho", serif;
+}
+
+footer .owner-link {
+  padding: 3px 9px;
+  border: 1px solid #aaa69d;
+  border-radius: 999px;
+  text-decoration: none;
+}
+
+footer .owner-link:hover,
+footer .owner-link:focus-visible {
+  color: #fff;
+  background: var(--blue);
+}
+
+@media (max-width: 880px) {
+  .sidebar .counter {
+    display: block;
+    margin: 16px 0 0;
+    text-align: left;
+  }
+
+  .sidebar .counter strong {
+    margin-left: 0;
+  }
+
+  .kiriban-message {
+    display: inline-block;
+    margin-left: 8px;
+    vertical-align: middle;
+  }
+}
+
+@media (max-width: 580px) {
+  footer .owner-link {
+    min-height: 30px;
+    padding: 8px 12px;
+  }
+}

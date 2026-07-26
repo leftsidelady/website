@@ -1,4 +1,7 @@
-<?php declare(strict_types=1); ?>
+<?php
+declare(strict_types=1);
+$visitorCounter = visitor_counter();
+?>
 <!doctype html>
 <html lang="ja">
 <head>
@@ -10,6 +13,7 @@
   <link rel="stylesheet" href="<?= h(asset_url('/assets/css/site.css')) ?>">
   <link rel="stylesheet" href="<?= h(asset_url('/assets/css/soft-window.css')) ?>">
   <link rel="stylesheet" href="<?= h(asset_url('/assets/css/inner-pages.css')) ?>">
+  <link rel="stylesheet" href="<?= h(asset_url('/assets/css/counter.css')) ?>">
   <script src="<?= h(asset_url('/assets/js/window.js')) ?>" defer></script>
 </head>
 <body>
@@ -32,5 +36,12 @@
             <?php endforeach; ?>
           </ul>
         </nav>
-        <div class="counter"><span>you are visitor</span><strong>0 0 0 0 0 1</strong><small>since 2026.07.19</small></div>
+        <div class="counter">
+          <span>you are visitor</span>
+          <strong><?= h((string) $visitorCounter['display']) ?></strong>
+          <small>since 2026.07.19</small>
+          <?php if ($visitorCounter['is_kiriban']): ?>
+            <p class="kiriban-message" role="status">✦ キリ番です！<br>窓辺へようこそ。</p>
+          <?php endif; ?>
+        </div>
       </aside>

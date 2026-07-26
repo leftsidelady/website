@@ -86,7 +86,7 @@ require $appRoot . '/src/views/header.php';
       <?php endif; ?>
     </article>
     <article class="room-card small-card">
-      <p class="card-kicker">BULLETIN BOARD</p><h2>掲示板</h2>
+      <p class="card-kicker">BULLETIN BOARD SYSTEM</p><h2>BBS</h2>
       <p>通りすがりに、ひとこと。訪問者とお話しする場所です。</p>
       <span class="coming-soon">under construction</span>
     </article>

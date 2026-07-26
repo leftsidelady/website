@@ -5,6 +5,7 @@ date_default_timezone_set('Asia/Tokyo');
 
 require_once __DIR__ . '/database.php';
 require_once __DIR__ . '/auth.php';
+require_once __DIR__ . '/counter.php';
 
 function h(string $value): string
 {
@@ -17,7 +18,7 @@ function site_menu_items(): array
         ['01', '左側の女', '自己紹介', '/profile/'],
         ['02', '書いたやつ', 'noteの記事', '/writing/'],
         ['03', 'ダイアリー', 'ひとりごと', '/diary/'],
-        ['04', '掲示板', '訪問者の書き込み', '/bbs/'],
+        ['04', 'BBS', '訪問者の書き込み', '/bbs/'],
         ['05', 'リンク', '好きなwebサイト', '/links/'],
         ['06', 'ミュージアム', '写真置き場', '/museum/'],
         ['07', 'このサイトについて', 'サイト概要', '/about/'],

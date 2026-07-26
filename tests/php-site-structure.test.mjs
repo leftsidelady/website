@@ -8,7 +8,7 @@ test('PHP homepage uses safe output and the renamed bulletin board', async () =>
   const [page, bootstrap, header] = await Promise.all([
     read('public_html/index.php'), read('src/bootstrap.php'), read('src/views/header.php'),
   ]);
-  assert.match(bootstrap, /'掲示板'/);
+  assert.match(bootstrap, /'BBS'/);
   assert.doesNotMatch(page + bootstrap, /窓際の掲示板/);
   assert.match(page, /左側の女が<br>窓をひらいています。/);
   assert.match(page, /h\(\$date\)/);
@@ -54,11 +54,28 @@ test('window scene supports time periods, rain and reduced motion', async () => 
 
 test('database schema covers every planned persistent feature', async () => {
   const schema = await read('database/schema.sql');
-  for (const table of ['admins', 'diary_entries', 'bbs_posts', 'museum_photos', 'photo_comments', 'note_cache']) {
+  for (const table of ['admins', 'diary_entries', 'bbs_posts', 'museum_photos', 'photo_comments', 'note_cache', 'site_counter']) {
     assert.match(schema, new RegExp(`CREATE TABLE IF NOT EXISTS ${table}`));
   }
   assert.match(schema, /utf8mb4/);
   assert.match(schema, /password_hash VARCHAR\(255\)/);
+});
+
+test('visitor counter is persistent and celebrates kiriban numbers', async () => {
+  const [counter, header, footer, schema] = await Promise.all([
+    read('src/counter.php'),
+    read('src/views/header.php'),
+    read('src/views/footer.php'),
+    read('database/schema.sql'),
+  ]);
+  assert.match(counter, /UPDATE site_counter SET visitor_count = visitor_count \+ 1/);
+  assert.match(counter, /leftwindow_visited/);
+  assert.match(counter, /is_kiriban/);
+  assert.match(counter, /isPalindrome/);
+  assert.match(header, /kiriban-message/);
+  assert.match(header, /visitorCounter\['display'\]/);
+  assert.match(footer, /href="\/admin\/"/);
+  assert.match(schema, /CREATE TABLE IF NOT EXISTS site_counter/);
 });
 
 test('every navigation destination has a PHP page', async () => {
