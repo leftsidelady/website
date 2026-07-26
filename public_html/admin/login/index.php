@@ -34,10 +34,25 @@ require $appRoot . '/src/views/admin-header.php';
     <?php if ($error): ?><p class="form-message is-error" role="alert"><?= h($error) ?></p><?php endif; ?>
     <form method="post" action="/admin/login/">
       <input type="hidden" name="csrf_token" value="<?= h(csrf_token()) ?>">
-      <label>ユーザー名<input name="username" autocomplete="username" required></label>
-      <label>パスワード<input type="password" name="password" autocomplete="current-password" required></label>
+      <label>ユーザー名
+        <input name="username" value="<?= h((string) ($_POST['username'] ?? 'leftsidelady')) ?>" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required>
+      </label>
+      <label>パスワード
+        <input id="admin-password" type="password" name="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" required>
+      </label>
+      <label class="password-toggle">
+        <input type="checkbox" data-password-toggle>
+        <span>入力したパスワードを表示する</span>
+      </label>
       <button type="submit">ログインする</button>
     </form>
   </section>
 </main>
+<script>
+  const toggle = document.querySelector('[data-password-toggle]');
+  const password = document.querySelector('#admin-password');
+  toggle?.addEventListener('change', () => {
+    password.type = toggle.checked ? 'text' : 'password';
+  });
+</script>
 <?php require $appRoot . '/src/views/admin-footer.php'; ?>

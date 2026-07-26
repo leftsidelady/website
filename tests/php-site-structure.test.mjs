@@ -111,6 +111,9 @@ test('diary has a public timeline and an authenticated owner workflow', async ()
   assert.match(auth, /session_regenerate_id\(true\)/);
   assert.match(auth, /'httponly' => true/);
   assert.match(auth, /'samesite' => 'Strict'/);
+  const login = await read('public_html/admin/login/index.php');
+  assert.match(login, /autocapitalize="none"/);
+  assert.match(login, /data-password-toggle/);
   assert.match(database, /PDO::ATTR_EMULATE_PREPARES => false/);
   assert.match(workflow, /HETEML_DB_PASSWORD/);
   assert.match(workflow, /LEFTWINDOW_ADMIN_PASSWORD/);
