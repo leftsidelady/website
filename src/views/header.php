@@ -7,10 +7,10 @@
   <meta name="description" content="左側の女が文章や日記、写真を置いている小さな個人サイトです。">
   <meta name="theme-color" content="#f4f0e7">
   <title><?= h($pageTitle ?? '左側の窓') ?></title>
-  <link rel="stylesheet" href="/assets/css/site.css?v=1">
-  <link rel="stylesheet" href="/assets/css/soft-window.css?v=1">
-  <link rel="stylesheet" href="/assets/css/inner-pages.css?v=1">
-  <script src="/assets/js/window.js?v=1" defer></script>
+  <link rel="stylesheet" href="<?= h(asset_url('/assets/css/site.css')) ?>">
+  <link rel="stylesheet" href="<?= h(asset_url('/assets/css/soft-window.css')) ?>">
+  <link rel="stylesheet" href="<?= h(asset_url('/assets/css/inner-pages.css')) ?>">
+  <script src="<?= h(asset_url('/assets/js/window.js')) ?>" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#top">本文へ移動</a>

@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <title><?= h($pageTitle ?? '管理画面｜左側の窓') ?></title>
-  <link rel="stylesheet" href="/assets/css/admin.css?v=1">
+  <link rel="stylesheet" href="<?= h(asset_url('/assets/css/admin.css')) ?>">
 </head>
 <body class="admin-body">
 <a class="skip-link" href="#main">本文へ移動</a>

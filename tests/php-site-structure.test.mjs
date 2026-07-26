@@ -15,6 +15,9 @@ test('PHP homepage uses safe output and the renamed bulletin board', async () =>
   assert.match(bootstrap, /htmlspecialchars\(.+ENT_QUOTES \| ENT_SUBSTITUTE/s);
   assert.match(header, /<meta charset="utf-8">/);
   assert.match(header, /<html lang="ja">/);
+  assert.match(header, /asset_url\('\/assets\/css\/site\.css'\)/);
+  assert.match(bootstrap, /function asset_url/);
+  assert.match(bootstrap, /filemtime/);
 });
 
 test('the window uses gentle rounded edges', async () => {

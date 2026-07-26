@@ -53,3 +53,13 @@ function format_japanese_datetime(?string $value): string
 
     return (new DateTimeImmutable($value))->format('Y.m.d H:i');
 }
+
+function asset_url(string $path): string
+{
+    $normalizedPath = '/' . ltrim($path, '/');
+    $documentRoot = rtrim((string) ($_SERVER['DOCUMENT_ROOT'] ?? ''), '/');
+    $filePath = $documentRoot . $normalizedPath;
+    $version = is_file($filePath) ? (string) filemtime($filePath) : '1';
+
+    return $normalizedPath . '?v=' . rawurlencode($version);
+}
