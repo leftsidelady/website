@@ -44,36 +44,52 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $body = trim((string) ($_POST['body'] ?? ''));
     $honeypot = trim((string) ($_POST['website'] ?? ''));
     $startedAt = (int) ($_SESSION['bbs_form_started'] ?? 0);
+    $isReply = $action === 'visitor_reply';
+    $parentId = $isReply ? filter_var($_POST['parent_id'] ?? null, FILTER_VALIDATE_INT) : null;
+    $redirectTarget = $isReply && $parentId ? '/bbs/#post-' . $parentId : '/bbs/#bbs-form';
 
     if ($displayName === '' || mb_strlen($displayName) > 40) {
         flash('error', 'お名前は1文字以上、40文字以内で入力してください。');
-        redirect('/bbs/#bbs-form');
+        redirect($redirectTarget);
     }
     if ($body === '' || mb_strlen($body) > 2000) {
         flash('error', '本文は1文字以上、2000文字以内で入力してください。');
-        redirect('/bbs/#bbs-form');
+        redirect($redirectTarget);
+    }
+    if ($isReply) {
+        $parentQuery = db()->prepare(
+            "SELECT id FROM bbs_posts
+             WHERE id = :id AND parent_id IS NULL AND status = 'visible'
+             LIMIT 1"
+        );
+        $parentQuery->execute(['id' => $parentId]);
+        if (!$parentId || !$parentQuery->fetchColumn()) {
+            flash('error', '返信先の投稿が見つかりません。');
+            redirect('/bbs/');
+        }
     }
 
     $ipHash = bbs_ip_hash();
     $status = classify_bbs_post($body, $honeypot, $startedAt, $ipHash);
     $query = db()->prepare(
-        'INSERT INTO bbs_posts (display_name, body, status, ip_hash)
-         VALUES (:display_name, :body, :status, :ip_hash)'
+        'INSERT INTO bbs_posts (display_name, body, parent_id, status, ip_hash)
+         VALUES (:display_name, :body, :parent_id, :status, :ip_hash)'
     );
     $query->execute([
         'display_name' => $displayName,
         'body' => $body,
+        'parent_id' => $parentId ?: null,
         'status' => $status,
         'ip_hash' => $ipHash,
     ]);
     unset($_SESSION['bbs_form_started']);
 
     if ($status === 'visible') {
-        flash('success', '書き込みを窓辺に置きました。');
+        flash('success', $isReply ? '返信を公開しました。' : '書き込みを窓辺に置きました。');
     } else {
         flash('success', '書き込みを受け付けました。確認後に表示される場合があります。');
     }
-    redirect('/bbs/#bbs-form');
+    redirect($redirectTarget);
 }
 
 $_SESSION['bbs_form_started'] ??= time();
@@ -143,6 +159,19 @@ require $appRoot . '/src/views/header.php';
               <div class="bbs-body"><?= nl2br(h((string) $reply['body'])) ?></div>
             </div>
           <?php endforeach; ?>
+          <?php if (!$admin): ?>
+            <details class="bbs-reply-form"><summary>この話題に返信する</summary>
+              <form method="post" action="/bbs/">
+                <input type="hidden" name="csrf_token" value="<?= h(csrf_token()) ?>">
+                <input type="hidden" name="action" value="visitor_reply">
+                <input type="hidden" name="parent_id" value="<?= (int) $thread['id'] ?>">
+                <div class="bbs-honeypot" aria-hidden="true"><label>Webサイト<input name="website" tabindex="-1" autocomplete="off"></label></div>
+                <label>お名前<input name="display_name" maxlength="40" autocomplete="nickname" required></label>
+                <label>返信<textarea name="body" rows="3" maxlength="2000" required></textarea></label>
+                <div class="bbs-reply-actions"><small>通常はすぐ公開されます。</small><button type="submit">返信する</button></div>
+              </form>
+            </details>
+          <?php endif; ?>
           <?php if ($admin): ?>
             <details class="bbs-reply-form"><summary>管理者として返信する</summary>
               <form method="post" action="/bbs/">

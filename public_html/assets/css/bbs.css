@@ -7,7 +7,7 @@
 .bbs-composer form { display: grid; grid-template-columns: minmax(160px, 230px) 1fr; gap: 14px 20px; }
 .bbs-composer label { display: grid; gap: 7px; color: #5f625e; font-size: 12px; }
 .bbs-composer label:nth-of-type(2) { grid-column: 1 / -1; }
-.bbs-composer input, .bbs-composer textarea, .bbs-reply-form textarea {
+.bbs-composer input, .bbs-composer textarea, .bbs-reply-form input, .bbs-reply-form textarea {
   width: 100%; padding: 12px 14px; border: 1px solid #92978f; border-radius: 9px;
   color: var(--ink); background: #fffdf7; font: 13px/1.8 "Yu Mincho", serif;
 }
@@ -32,7 +32,10 @@
 .bbs-reply-form { margin-top: 20px; color: var(--blue); font-size: 11px; }
 .bbs-reply-form summary { cursor: pointer; }
 .bbs-reply-form form { display: grid; gap: 10px; margin-top: 10px; }
+.bbs-reply-form label { display: grid; gap: 6px; color: #5f625e; }
 .bbs-reply-form button { justify-self: end; }
+.bbs-reply-actions { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.bbs-reply-actions small { color: #77736d; }
 
 @media (max-width: 580px) {
   .bbs-notice, .bbs-composer, .bbs-threads { padding: 28px 21px; }
@@ -42,4 +45,6 @@
   .bbs-submit button { align-self: flex-end; }
   .bbs-thread { padding: 20px 18px; }
   .bbs-reply { margin-left: 13px; padding: 15px; }
+  .bbs-reply-actions { align-items: flex-start; flex-direction: column; }
+  .bbs-reply-actions button { align-self: flex-end; }
 }

@@ -99,6 +99,9 @@ test('BBS publishes normal posts and holds suspicious submissions for moderation
   assert.match(page, /verify_csrf_token/);
   assert.match(page, /bbs-honeypot/);
   assert.match(page, /admin_reply/);
+  assert.match(page, /visitor_reply/);
+  assert.match(page, /この話題に返信する/);
+  assert.match(page, /parent_id, status, ip_hash/);
   assert.match(page, /status = 'visible'/);
   assert.match(helper, /return 'pending'/);
   assert.match(helper, /DATE_SUB\(NOW\(\), INTERVAL 60 SECOND\)/);
