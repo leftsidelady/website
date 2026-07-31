@@ -79,12 +79,36 @@ test('visitor counter is persistent and celebrates kiriban numbers', async () =>
 });
 
 test('every navigation destination has a PHP page', async () => {
-  const routes = ['profile', 'writing', 'bbs', 'links', 'museum', 'about'];
+  const routes = ['profile', 'writing', 'links', 'museum', 'about'];
   for (const route of routes) {
     const page = await read(`public_html/${route}/index.php`);
     assert.match(page, /basic-page\.php/);
     assert.match(page, new RegExp(`activePath = '/${route}/'`));
   }
+});
+
+test('BBS publishes normal posts and holds suspicious submissions for moderation', async () => {
+  const [page, helper, admin, schema, database] = await Promise.all([
+    read('public_html/bbs/index.php'),
+    read('src/bbs.php'),
+    read('public_html/admin/bbs/index.php'),
+    read('database/schema.sql'),
+    read('src/database.php'),
+  ]);
+  assert.match(page, /classify_bbs_post/);
+  assert.match(page, /verify_csrf_token/);
+  assert.match(page, /bbs-honeypot/);
+  assert.match(page, /admin_reply/);
+  assert.match(page, /status = 'visible'/);
+  assert.match(helper, /return 'pending'/);
+  assert.match(helper, /DATE_SUB\(NOW\(\), INTERVAL 60 SECOND\)/);
+  assert.match(helper, /hash_hmac\('sha256'/);
+  assert.match(admin, /\['visible', 'pending', 'hidden', 'spam'\]/);
+  assert.match(admin, /DELETE FROM bbs_posts/);
+  assert.match(schema, /ENUM\('visible','pending','hidden','spam'\)/);
+  assert.match(schema, /is_admin TINYINT\(1\)/);
+  assert.match(database, /information_schema\.COLUMNS/);
+  assert.match(database, /ALTER TABLE bbs_posts/);
 });
 
 test('diary has a public timeline and an authenticated owner workflow', async () => {

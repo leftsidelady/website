@@ -45,11 +45,24 @@ button { padding: 10px 18px; border: 1px solid #3f5666; border-radius: 999px; co
 .status-badge { margin-right: 10px; padding: 3px 8px; border: 1px solid var(--line); border-radius: 999px; font-size: 11px; }
 .admin-entry-list time { color: #777; font-size: 12px; }
 .admin-footer { display: flex; justify-content: space-between; margin-top: 60px; padding-top: 18px; border-top: 1px solid var(--line); color: #777; font-size: 12px; }
+.admin-filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 22px; }
+.admin-filters a { padding: 7px 12px; border: 1px solid var(--line); border-radius: 999px; text-decoration: none; font-size: 12px; }
+.admin-filters a[aria-current="page"] { color: white; background: var(--blue); }
+.bbs-admin-list article { align-items: flex-start; }
+.bbs-admin-list strong { margin-right: 10px; }
+.bbs-admin-list small { color: #777; }
+.bbs-admin-actions { display: grid; flex: 0 0 180px; gap: 12px; }
+.bbs-admin-actions form { display: flex; align-items: center; gap: 8px; margin: 0; }
+.bbs-admin-actions select { min-width: 95px; padding: 7px; }
+.bbs-admin-actions button { padding: 7px 12px; white-space: nowrap; }
+.status-pending { color: #765b24; background: #f5e7b9; }
+.status-spam, .status-hidden { color: #722f2b; background: #f1deda; }
 
 @media (max-width: 650px) {
   .admin-shell { width: 100%; min-height: 100vh; margin: 0; padding: 25px 18px; border: 0; border-radius: 0; }
   .admin-heading, .admin-entry-list article { align-items: stretch; flex-direction: column; }
   .admin-actions { align-items: flex-start; }
   .entry-actions { justify-content: flex-end; }
+  .bbs-admin-actions { width: 100%; flex-basis: auto; }
   .admin-panel { padding: 22px 18px; }
 }

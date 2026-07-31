@@ -14,6 +14,7 @@ $visitorCounter = visitor_counter();
   <link rel="stylesheet" href="<?= h(asset_url('/assets/css/soft-window.css')) ?>">
   <link rel="stylesheet" href="<?= h(asset_url('/assets/css/inner-pages.css')) ?>">
   <link rel="stylesheet" href="<?= h(asset_url('/assets/css/counter.css')) ?>">
+  <link rel="stylesheet" href="<?= h(asset_url('/assets/css/bbs.css')) ?>">
   <script src="<?= h(asset_url('/assets/js/window.js')) ?>" defer></script>
 </head>
 <body>

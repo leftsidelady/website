@@ -83,6 +83,7 @@ require $appRoot . '/src/views/admin-header.php';
   <header class="admin-heading">
     <div><p class="eyebrow">OWNER'S DESK</p><h1>ダイアリー管理</h1></div>
     <div class="admin-actions">
+      <a href="/admin/bbs/">BBS管理</a>
       <a href="/diary/" target="_blank" rel="noopener">公開ページを見る</a>
       <form method="post" action="/admin/logout/">
         <input type="hidden" name="csrf_token" value="<?= h(csrf_token()) ?>">

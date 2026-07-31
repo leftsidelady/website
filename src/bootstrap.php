@@ -6,6 +6,7 @@ date_default_timezone_set('Asia/Tokyo');
 require_once __DIR__ . '/database.php';
 require_once __DIR__ . '/auth.php';
 require_once __DIR__ . '/counter.php';
+require_once __DIR__ . '/bbs.php';
 
 function h(string $value): string
 {

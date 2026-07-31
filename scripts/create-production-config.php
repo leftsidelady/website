@@ -32,6 +32,7 @@ return [
         'user' => '_leftwindow',
         'password' => %s,
         'charset' => 'utf8mb4',
+        'ip_hash_key' => %s,
     ],
 ];
 PHP;
@@ -49,7 +50,11 @@ PHP;
 
 file_put_contents(
     $output . '/database.local.php',
-    sprintf($databaseConfig, var_export((string) getenv('HETEML_DB_PASSWORD'), true)) . PHP_EOL,
+    sprintf(
+        $databaseConfig,
+        var_export((string) getenv('HETEML_DB_PASSWORD'), true),
+        var_export(hash('sha256', 'leftwindow-bbs-ip:' . (string) getenv('HETEML_DB_PASSWORD')), true)
+    ) . PHP_EOL,
     LOCK_EX
 );
 chmod($output . '/database.local.php', 0600);

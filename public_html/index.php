@@ -88,7 +88,7 @@ require $appRoot . '/src/views/header.php';
     <article class="room-card small-card">
       <p class="card-kicker">BULLETIN BOARD SYSTEM</p><h2>BBS</h2>
       <p>通りすがりに、ひとこと。訪問者とお話しする場所です。</p>
-      <span class="coming-soon">under construction</span>
+      <a href="/bbs/">書き込みを見にいく →</a>
     </article>
     <article class="room-card small-card museum-card">
       <p class="card-kicker">PHOTO ROOM</p><h2>ミュージアム</h2>

@@ -47,6 +47,19 @@ function initialize_database(string $schemaPath, string $username, string $passw
         }
     }
 
+    $columnQuery = db()->prepare(
+        "SELECT COUNT(*) FROM information_schema.COLUMNS
+         WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'bbs_posts' AND COLUMN_NAME = 'is_admin'"
+    );
+    $columnQuery->execute();
+    if ((int) $columnQuery->fetchColumn() === 0) {
+        db()->exec('ALTER TABLE bbs_posts ADD COLUMN is_admin TINYINT(1) NOT NULL DEFAULT 0 AFTER status');
+    }
+    db()->exec(
+        "ALTER TABLE bbs_posts
+         MODIFY status ENUM('visible','pending','hidden','spam') NOT NULL DEFAULT 'visible'"
+    );
+
     $query = db()->prepare(
         'INSERT INTO admins (username, password_hash)
          VALUES (:username, :password_hash)
