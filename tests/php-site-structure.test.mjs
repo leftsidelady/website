@@ -104,10 +104,15 @@ test('BBS publishes normal posts and holds suspicious submissions for moderation
   assert.match(page, /parent_id, status, ip_hash/);
   assert.match(page, /status = 'visible'/);
   assert.match(helper, /return 'pending'/);
+  assert.match(helper, /urlCount >= 5/);
+  assert.match(helper, /return 'spam'/);
   assert.match(helper, /DATE_SUB\(NOW\(\), INTERVAL 60 SECOND\)/);
   assert.match(helper, /hash_hmac\('sha256'/);
   assert.match(admin, /\['visible', 'pending', 'hidden', 'spam'\]/);
   assert.match(admin, /DELETE FROM bbs_posts/);
+  assert.match(admin, /action === 'bulk'/);
+  assert.match(admin, /まとめて公開/);
+  assert.match(admin, /class="quick-publish"/);
   assert.match(schema, /ENUM\('visible','pending','hidden','spam'\)/);
   assert.match(schema, /is_admin TINYINT\(1\)/);
   assert.match(database, /information_schema\.COLUMNS/);

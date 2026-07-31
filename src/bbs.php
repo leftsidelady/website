@@ -21,6 +21,10 @@ function classify_bbs_post(string $body, string $honeypot, int $startedAt, strin
     $hasLongRepeat = preg_match('/(.)\1{9,}/u', $body) === 1;
     $hasSpamPhrase = preg_match('/casino|viagra|crypto\s*profit|seo\s*service|フォロワー.{0,8}購入/iu', $body) === 1;
 
+    if ($urlCount >= 5 || $hasSpamPhrase) {
+        return 'spam';
+    }
+
     $recent = db()->prepare(
         'SELECT COUNT(*) FROM bbs_posts
          WHERE ip_hash = :ip_hash AND created_at >= DATE_SUB(NOW(), INTERVAL 60 SECOND)'
@@ -38,7 +42,6 @@ function classify_bbs_post(string $body, string $honeypot, int $startedAt, strin
         || $elapsed > 86400
         || $urlCount >= 2
         || $hasLongRepeat
-        || $hasSpamPhrase
         || (int) $recent->fetchColumn() > 0
         || (int) $duplicate->fetchColumn() > 0
     ) {
