@@ -51,7 +51,7 @@ CREATE TABLE IF NOT EXISTS photo_comments (
   photo_id BIGINT UNSIGNED NOT NULL,
   display_name VARCHAR(80) NOT NULL,
   body TEXT NOT NULL,
-  status ENUM('visible','hidden','spam') NOT NULL DEFAULT 'visible',
+  status ENUM('visible','pending','hidden','spam') NOT NULL DEFAULT 'visible',
   ip_hash CHAR(64) NULL,
   created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   CONSTRAINT comment_photo FOREIGN KEY (photo_id) REFERENCES museum_photos(id) ON DELETE CASCADE,

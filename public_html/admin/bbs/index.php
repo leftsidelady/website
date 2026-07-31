@@ -87,7 +87,7 @@ require $appRoot . '/src/views/admin-header.php';
 <main class="admin-main">
   <header class="admin-heading">
     <div><p class="eyebrow">OWNER'S DESK</p><h1>BBS管理</h1></div>
-    <div class="admin-actions"><a href="/admin/diary/">ダイアリー管理</a><a href="/bbs/" target="_blank" rel="noopener">BBSを見る</a></div>
+    <div class="admin-actions"><a href="/admin/diary/">ダイアリー管理</a><a href="/admin/museum/">ミュージアム</a><a href="/bbs/" target="_blank" rel="noopener">BBSを見る</a></div>
   </header>
 
   <?php foreach ($flashes as $flash): ?>

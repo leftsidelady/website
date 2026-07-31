@@ -79,12 +79,30 @@ test('visitor counter is persistent and celebrates kiriban numbers', async () =>
 });
 
 test('every navigation destination has a PHP page', async () => {
-  const routes = ['profile', 'writing', 'links', 'museum', 'about'];
+  const routes = ['profile', 'writing', 'links', 'about'];
   for (const route of routes) {
     const page = await read(`public_html/${route}/index.php`);
     assert.match(page, /basic-page\.php/);
     assert.match(page, new RegExp(`activePath = '/${route}/'`));
   }
+});
+
+test('museum stores private images and moderates public comments', async () => {
+  const [page, admin, media, helper, database] = await Promise.all([
+    read('public_html/museum/index.php'), read('public_html/admin/museum/index.php'),
+    read('public_html/media/museum/index.php'), read('src/museum.php'), read('src/database.php'),
+  ]);
+  assert.match(admin, /museum_store_upload/);
+  assert.match(admin, /storage\/uploads\/museum/);
+  assert.match(admin, /enctype="multipart\/form-data"/);
+  assert.match(page, /classify_photo_comment/);
+  assert.match(page, /INSERT INTO photo_comments/);
+  assert.match(media, /status = 'published'/);
+  assert.match(media, /X-Content-Type-Options/);
+  assert.match(helper, /is_uploaded_file/);
+  assert.match(helper, /8 \* 1024 \* 1024/);
+  assert.match(helper, /image\/jpeg/);
+  assert.match(database, /ALTER TABLE photo_comments/);
 });
 
 test('BBS publishes normal posts and holds suspicious submissions for moderation', async () => {

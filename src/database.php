@@ -59,6 +59,10 @@ function initialize_database(string $schemaPath, string $username, string $passw
         "ALTER TABLE bbs_posts
          MODIFY status ENUM('visible','pending','hidden','spam') NOT NULL DEFAULT 'visible'"
     );
+    db()->exec(
+        "ALTER TABLE photo_comments
+         MODIFY status ENUM('visible','pending','hidden','spam') NOT NULL DEFAULT 'visible'"
+    );
 
     $query = db()->prepare(
         'INSERT INTO admins (username, password_hash)

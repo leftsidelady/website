@@ -93,7 +93,7 @@ require $appRoot . '/src/views/header.php';
     <article class="room-card small-card museum-card">
       <p class="card-kicker">PHOTO ROOM</p><h2>ミュージアム</h2>
       <p>見たもの、残しておきたいものを並べます。</p>
-      <span class="coming-soon">under construction</span>
+      <a href="/museum/">写真を見にいく →</a>
     </article>
   </section>
 </main>

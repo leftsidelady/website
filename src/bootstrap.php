@@ -7,6 +7,7 @@ require_once __DIR__ . '/database.php';
 require_once __DIR__ . '/auth.php';
 require_once __DIR__ . '/counter.php';
 require_once __DIR__ . '/bbs.php';
+require_once __DIR__ . '/museum.php';
 
 function h(string $value): string
 {
