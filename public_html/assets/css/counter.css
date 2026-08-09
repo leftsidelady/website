@@ -7,6 +7,72 @@
   font: 10px/1.7 "Yu Mincho", serif;
 }
 
+.kiriban-celebration {
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgb(38 61 82 / 48%);
+  backdrop-filter: blur(3px);
+}
+
+.kiriban-card {
+  width: min(390px, 100%);
+  padding: 30px 24px 26px;
+  border: 1px solid var(--ink);
+  border-radius: 22px;
+  color: var(--ink);
+  background: #fff8e7;
+  box-shadow: 8px 9px rgb(38 61 82 / 28%);
+  text-align: center;
+}
+
+.kiriban-sparkles,
+.kiriban-kicker {
+  margin: 0;
+  color: var(--orange);
+  font: 10px/1.7 "Courier New", monospace;
+  letter-spacing: .16em;
+}
+
+.kiriban-card h2 {
+  margin: 8px 0 10px;
+  font: 500 30px/1.4 "Yu Mincho", serif;
+}
+
+.kiriban-number {
+  display: inline-block;
+  padding: 7px 12px;
+  color: #fff;
+  background: var(--navy);
+  font: 17px "Courier New", monospace;
+  letter-spacing: .16em;
+}
+
+.kiriban-card > p:not(.kiriban-sparkles, .kiriban-kicker) {
+  margin: 17px 0;
+  font: 13px/1.9 "Yu Mincho", serif;
+}
+
+.kiriban-card button {
+  min-height: 42px;
+  padding: 9px 18px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--ink);
+  background: var(--paper);
+  font: 12px "Yu Gothic", sans-serif;
+  cursor: pointer;
+}
+
+.kiriban-card button:hover,
+.kiriban-card button:focus-visible {
+  color: #fff;
+  background: var(--blue);
+}
+
 footer .owner-link {
   padding: 3px 9px;
   border: 1px solid #aaa69d;
@@ -39,6 +105,18 @@ footer .owner-link:focus-visible {
 }
 
 @media (max-width: 580px) {
+  .kiriban-celebration {
+    padding: 14px;
+  }
+
+  .kiriban-card {
+    padding: 25px 18px 22px;
+  }
+
+  .kiriban-card h2 {
+    font-size: 26px;
+  }
+
   footer .owner-link {
     min-height: 30px;
     padding: 8px 12px;

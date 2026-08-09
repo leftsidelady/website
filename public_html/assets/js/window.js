@@ -1,4 +1,18 @@
 (() => {
+  const kiribanCelebration = document.querySelector('[data-kiriban-celebration]');
+  const kiribanClose = document.querySelector('[data-kiriban-close]');
+
+  if (kiribanCelebration && kiribanClose) {
+    kiribanClose.addEventListener('click', () => kiribanCelebration.remove());
+    kiribanCelebration.addEventListener('click', (event) => {
+      if (event.target === kiribanCelebration) kiribanCelebration.remove();
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') kiribanCelebration.remove();
+    });
+    kiribanClose.focus();
+  }
+
   const menuToggle = document.querySelector('[data-menu-toggle]');
   const menu = document.querySelector('#site-menu');
 

@@ -62,17 +62,25 @@ test('database schema covers every planned persistent feature', async () => {
 });
 
 test('visitor counter is persistent and celebrates kiriban numbers', async () => {
-  const [counter, header, footer, schema] = await Promise.all([
+  const [counter, header, footer, schema, css, script] = await Promise.all([
     read('src/counter.php'),
     read('src/views/header.php'),
     read('src/views/footer.php'),
     read('database/schema.sql'),
+    read('public_html/assets/css/counter.css'),
+    read('public_html/assets/js/window.js'),
   ]);
   assert.match(counter, /UPDATE site_counter SET visitor_count = visitor_count \+ 1/);
   assert.match(counter, /leftwindow_visited/);
   assert.match(counter, /is_kiriban/);
   assert.match(counter, /isPalindrome/);
   assert.match(header, /kiriban-message/);
+  assert.match(header, /data-kiriban-celebration/);
+  assert.match(header, /role="dialog"/);
+  assert.match(header, /visitorCounter\['display'\]/);
+  assert.match(css, /\.kiriban-celebration/);
+  assert.match(css, /position: fixed/);
+  assert.match(script, /data-kiriban-close/);
   assert.match(header, /visitorCounter\['display'\]/);
   assert.match(footer, /href="\/admin\/"/);
   assert.match(schema, /CREATE TABLE IF NOT EXISTS site_counter/);

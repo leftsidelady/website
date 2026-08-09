@@ -21,6 +21,18 @@ $visitorCounter = visitor_counter();
 </head>
 <body>
 <a class="skip-link" href="#top">本文へ移動</a>
+<?php if ($visitorCounter['is_kiriban']): ?>
+  <section class="kiriban-celebration" role="dialog" aria-modal="true" aria-labelledby="kiriban-title" data-kiriban-celebration>
+    <div class="kiriban-card">
+      <p class="kiriban-sparkles" aria-hidden="true">✦　°　。　✧</p>
+      <p class="kiriban-kicker">CONGRATULATIONS</p>
+      <h2 id="kiriban-title">キリ番です！</h2>
+      <strong class="kiriban-number"><?= h((string) $visitorCounter['display']) ?></strong>
+      <p>窓辺へようこそ。<br>ちょっといいことがありますように。</p>
+      <button type="button" data-kiriban-close>窓を閉じる</button>
+    </div>
+  </section>
+<?php endif; ?>
 <div class="page-shell">
   <div class="browser-window">
     <header class="titlebar">
