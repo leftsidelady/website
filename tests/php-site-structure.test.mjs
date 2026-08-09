@@ -171,12 +171,32 @@ test('diary has a public timeline and an authenticated owner workflow', async ()
 });
 
 test('inner pages share accessible navigation and responsive styles', async () => {
-  const [bootstrap, header, template, css] = await Promise.all([
+  const [bootstrap, header, template, css, navigation, script] = await Promise.all([
     read('src/bootstrap.php'), read('src/views/header.php'),
     read('src/views/basic-page.php'), read('public_html/assets/css/inner-pages.css'),
+    read('public_html/assets/css/navigation.css'), read('public_html/assets/js/window.js'),
   ]);
   assert.match(bootstrap, /function site_menu_items/);
   assert.match(header, /aria-current="page"/);
+  assert.match(header, /data-menu-toggle/);
+  assert.match(header, /aria-controls="site-menu"/);
+  assert.match(header, /id="site-menu"/);
+  assert.match(header, /navigation\.css/);
   assert.match(template, /<main class="content inner-content" id="top">/);
   assert.match(css, /@media \(max-width: 580px\)/);
+  assert.match(navigation, /menu-toggle\[aria-expanded="false"\] \+ \.nav-list/);
+  assert.match(navigation, /grid-template-columns: 1fr/);
+  assert.match(script, /matchMedia\('\(max-width: 880px\)'\)/);
+  assert.match(script, /setAttribute\('aria-expanded'/);
+});
+
+test('database timestamps stay in UTC and are displayed in Japan time', async () => {
+  const [bootstrap, database, schema] = await Promise.all([
+    read('src/bootstrap.php'), read('src/database.php'), read('database/schema.sql'),
+  ]);
+  assert.match(database, /SET time_zone = '\+00:00'/);
+  assert.match(schema, /SET time_zone = '\+00:00'/);
+  assert.match(bootstrap, /new DateTimeZone\('UTC'\)/);
+  assert.match(bootstrap, /new DateTimeZone\('Asia\/Tokyo'\)/);
+  assert.match(bootstrap, /->setTimezone\(\$japan\)/);
 });

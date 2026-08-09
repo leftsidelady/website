@@ -54,7 +54,12 @@ function format_japanese_datetime(?string $value): string
         return '';
     }
 
-    return (new DateTimeImmutable($value))->format('Y.m.d H:i');
+    $utc = new DateTimeZone('UTC');
+    $japan = new DateTimeZone('Asia/Tokyo');
+
+    return (new DateTimeImmutable($value, $utc))
+        ->setTimezone($japan)
+        ->format('Y.m.d H:i');
 }
 
 function asset_url(string $path): string

@@ -1,4 +1,23 @@
 (() => {
+  const menuToggle = document.querySelector('[data-menu-toggle]');
+  const menu = document.querySelector('#site-menu');
+
+  if (menuToggle && menu) {
+    const mobileMenu = window.matchMedia('(max-width: 880px)');
+    const setMenuState = (expanded) => {
+      menuToggle.setAttribute('aria-expanded', String(expanded));
+    };
+
+    setMenuState(!mobileMenu.matches);
+    menuToggle.addEventListener('click', () => {
+      setMenuState(menuToggle.getAttribute('aria-expanded') !== 'true');
+    });
+    menu.addEventListener('click', (event) => {
+      if (mobileMenu.matches && event.target.closest('a')) setMenuState(false);
+    });
+    mobileMenu.addEventListener('change', (event) => setMenuState(!event.matches));
+  }
+
   const scene = document.querySelector('[data-window-scene]');
   const label = document.querySelector('[data-weather-label]');
   const date = document.querySelector('#current-date');

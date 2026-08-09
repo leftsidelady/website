@@ -16,6 +16,7 @@ $visitorCounter = visitor_counter();
   <link rel="stylesheet" href="<?= h(asset_url('/assets/css/counter.css')) ?>">
   <link rel="stylesheet" href="<?= h(asset_url('/assets/css/bbs.css')) ?>">
   <link rel="stylesheet" href="<?= h(asset_url('/assets/css/museum.css')) ?>">
+  <link rel="stylesheet" href="<?= h(asset_url('/assets/css/navigation.css')) ?>">
   <script src="<?= h(asset_url('/assets/js/window.js')) ?>" defer></script>
 </head>
 <body>
@@ -31,7 +32,11 @@ $visitorCounter = visitor_counter();
         <a class="brand" href="/" aria-label="左側の窓 ホーム"><strong>左側の窓</strong><small>leftside - window</small></a>
         <nav aria-label="メインメニュー">
           <p class="nav-label">MENU</p>
-          <ul class="nav-list">
+          <button class="menu-toggle" type="button" aria-expanded="true" aria-controls="site-menu" data-menu-toggle>
+            <span>MENU</span>
+            <span class="menu-toggle-icon" aria-hidden="true"><i></i><i></i></span>
+          </button>
+          <ul class="nav-list" id="site-menu">
             <?php foreach ($menuItems as [$number, $label, $detail, $href]): ?>
               <?php $isCurrent = ($activePath ?? '') === $href; ?>
               <li><a href="<?= h($href) ?>"<?= $isCurrent ? ' class="is-current" aria-current="page"' : '' ?>><span><?= h($number) ?></span><strong><?= h($label) ?><small><?= h($detail) ?></small></strong></a></li>
