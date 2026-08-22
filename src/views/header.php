@@ -18,6 +18,7 @@ $visitorCounter = visitor_counter();
   <link rel="stylesheet" href="<?= h(asset_url('/assets/css/museum.css')) ?>">
   <link rel="stylesheet" href="<?= h(asset_url('/assets/css/navigation.css')) ?>">
   <link rel="stylesheet" href="<?= h(asset_url('/assets/css/theme.css')) ?>">
+  <link rel="stylesheet" href="<?= h(asset_url('/assets/css/footer-navigation.css')) ?>">
   <script src="<?= h(asset_url('/assets/js/window.js')) ?>" defer></script>
 </head>
 <body>

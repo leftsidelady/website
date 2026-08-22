@@ -92,6 +92,31 @@ test('visitor counter is persistent and celebrates kiriban numbers', async () =>
   assert.match(schema, /CREATE TABLE IF NOT EXISTS site_counter/);
 });
 
+test('public footer provides all navigation links and preserves its meta information', async () => {
+  const [footer, bootstrap, header, css, adminFooter] = await Promise.all([
+    read('src/views/footer.php'), read('src/bootstrap.php'), read('src/views/header.php'),
+    read('public_html/assets/css/footer-navigation.css'), read('src/views/admin-footer.php'),
+  ]);
+  assert.match(footer, /site_menu_items\(\)/);
+  assert.match(footer, /\['00', 'ホーム', 'トップページ', '\/'\]/);
+  assert.match(footer, /<nav aria-label="フッターメニュー">/);
+  assert.match(footer, /footer-navigation-list/);
+  assert.match(footer, /aria-current="page"/);
+  assert.match(footer, /いまここ/);
+  assert.match(footer, /© 2026 左側の女/);
+  assert.match(footer, /best viewed with curiosity/);
+  assert.match(footer, /href="\/admin\/"/);
+  assert.match(footer, /href="#top"/);
+  for (const label of ['左側の女', 'note', 'ダイアリー', 'BBS', 'リンク', 'ミュージアム', 'このサイトについて']) {
+    assert.match(bootstrap, new RegExp(`'${label}'`));
+  }
+  assert.match(header, /footer-navigation\.css/);
+  assert.match(css, /grid-template-columns: repeat\(4, minmax\(0, 1fr\)\)/);
+  assert.match(css, /grid-template-columns: repeat\(2, minmax\(0, 1fr\)\)/);
+  assert.match(css, /min-height: 46px/);
+  assert.doesNotMatch(adminFooter, /footer-navigation/);
+});
+
 test('writing page securely caches and renders the six newest note articles', async () => {
   const [bootstrap, helper, page, css] = await Promise.all([
     read('src/bootstrap.php'), read('src/note.php'), read('public_html/writing/index.php'),
