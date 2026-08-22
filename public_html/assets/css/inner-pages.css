@@ -252,3 +252,55 @@
 .profile-section { padding: 42px 48px; background: var(--mint); }
 @media (max-width: 700px) { .note-feed { padding: 32px 24px 42px; } .note-grid { grid-template-columns: 1fr; } .profile-feature { grid-template-columns: 1fr; } .profile-photo { padding: 26px; border-right: 0; border-bottom: 1px solid var(--line); } .profile-copy, .profile-section { padding: 34px 25px; } }
 @media (max-width: 380px) { .note-card { flex-direction: column; } .note-card img { width: 100%; height: 170px; } }
+
+.profile-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 0; }
+.profile-facts > div { padding: 10px 0; border-top: 1px dotted var(--line); }
+.profile-facts dt { color: var(--orange-dark); font: 10px "Courier New", monospace; letter-spacing: .08em; }
+.profile-facts dd { margin: 5px 0 0; font: 14px/1.6 "Yu Mincho", serif; overflow-wrap: anywhere; }
+.profile-introduction, .profile-history, .profile-reason { max-width: none; }
+.profile-introduction { background: var(--mint); }
+.profile-preferences { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-bottom: 1px solid var(--line); }
+.preference-card { min-width: 0; padding: 42px 48px; }
+.preference-card + .preference-card { border-left: 1px solid var(--line); }
+.preference-card.is-favorite { background: var(--pink); }
+.preference-card.is-not-good { background: var(--paper); }
+.preference-card h2 { margin: 0 0 17px; font: 500 25px/1.5 "Yu Mincho", serif; }
+.preference-card ul { margin: 0; padding: 0; list-style: none; }
+.preference-card li { padding: 9px 0 9px 23px; border-top: 1px dotted var(--line); font: 13px/1.8 "Yu Mincho", serif; overflow-wrap: anywhere; }
+.preference-card li::before { display: inline-block; width: 17px; margin-left: -23px; color: var(--orange-dark); content: "✦"; }
+.profile-history { background: var(--paper); }
+.profile-history ol { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; counter-reset: internet-history; }
+.profile-history li { display: grid; grid-template-columns: 31px minmax(0, 1fr); gap: 12px; align-items: baseline; padding: 10px 0; border-top: 1px dotted var(--line); font: 14px/1.8 "Yu Mincho", serif; overflow-wrap: anywhere; counter-increment: internet-history; }
+.profile-history li::before { color: var(--blue-dark); content: "0" counter(internet-history); font: 11px "Courier New", monospace; }
+.profile-reason { background: var(--pink); }
+.profile-bbs-callout { padding: 42px 48px 48px; border-bottom: 1px solid var(--line); background: var(--paper); }
+.profile-bbs-callout h2 { margin: 0 0 12px; font: 500 25px/1.5 "Yu Mincho", serif; }
+.profile-bbs-callout p:not(.card-kicker) { margin: 0 0 20px; color: #505a5a; font: 14px/1.9 "Yu Mincho", serif; }
+.profile-bbs-callout a { display: inline-block; padding: 11px 18px; border: 1px solid var(--orange-dark); border-radius: 999px; color: #fff; background: var(--orange); font-size: 12px; text-decoration: none; }
+.profile-bbs-callout a:hover, .profile-bbs-callout a:focus-visible { background: var(--orange-dark); }
+
+.bookmark-section { padding: 40px 52px 52px; background: var(--paper); }
+.bookmark-list { display: grid; gap: 14px; margin: 22px 0 0; padding: 0; list-style: none; counter-reset: bookmarks; }
+.bookmark-item { min-width: 0; counter-increment: bookmarks; }
+.bookmark-item article { display: grid; grid-template-columns: 42px minmax(0, 1fr); gap: 12px; align-items: center; min-height: 80px; padding: 18px 22px; border: 1px solid var(--line); border-left: 4px solid var(--blue); background: #fffdf7; box-shadow: 4px 5px 0 rgb(42 159 155 / 11%); }
+.bookmark-item:nth-child(even) article { border-left-color: var(--orange); box-shadow: 4px 5px 0 rgb(226 102 105 / 14%); }
+.bookmark-item article::before { color: var(--blue-dark); content: "0" counter(bookmarks); font: 11px "Courier New", monospace; }
+.bookmark-item:nth-child(even) article::before { color: var(--orange-dark); }
+.bookmark-item h3 { min-width: 0; margin: 0; font: 500 20px/1.5 "Yu Mincho", serif; overflow-wrap: anywhere; }
+.bookmark-item h3 a { text-decoration-color: var(--orange); text-decoration-thickness: 1px; text-underline-offset: 5px; }
+.bookmark-domain { grid-column: 2; margin: -6px 0 0; color: #5f6c6b; font: 10px "Courier New", monospace; overflow-wrap: anywhere; }
+.bookmark-description { grid-column: 2; margin: 0; color: #505a5a; font: 13px/1.8 "Yu Mincho", serif; }
+.link-policy { padding: 42px 52px 50px; border-bottom: 1px solid var(--line); background: var(--mint); }
+.link-policy h2 { margin: 0 0 13px; font: 500 25px/1.5 "Yu Mincho", serif; }
+.link-policy p:not(.card-kicker) { max-width: 680px; margin: 0; color: #505a5a; font: 13px/1.9 "Yu Mincho", serif; }
+
+@media (max-width: 700px) {
+  .profile-facts { grid-template-columns: 1fr; }
+  .profile-preferences { grid-template-columns: 1fr; }
+  .preference-card, .profile-bbs-callout, .bookmark-section, .link-policy { padding: 34px 25px; }
+  .preference-card + .preference-card { border-top: 1px solid var(--line); border-left: 0; }
+}
+
+@media (max-width: 380px) {
+  .bookmark-item article { grid-template-columns: 30px minmax(0, 1fr); padding: 16px 14px; }
+}

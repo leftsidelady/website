@@ -131,10 +131,66 @@ test('public note labels and profile image follow the approved presentation', as
   assert.match(writing, /<p class="eyebrow">NOTE<\/p>/);
   assert.match(profile, /profile-window\.jpg/);
   assert.match(profile, /width="1254" height="1254"/);
-  assert.match(profile, /インターネットでは「左側の女」という名前を使っています。/);
-  assert.match(profile, /文章を書いたり、写真を撮ったり、気になったものを眺めたりしています。/);
-  assert.match(profile, /流れて消えていくものを、少し立ち止まって置いておける場所にしたいと思っています。/);
+  assert.match(profile, /あなたの左に、左側。左側の女です！/);
   assert.ok(image.size > 200000);
+});
+
+test('profile publishes the approved biography, lists, history, and BBS invitation', async () => {
+  const [profile, css] = await Promise.all([
+    read('public_html/profile/index.php'), read('public_html/assets/css/inner-pages.css'),
+  ]);
+  for (const text of [
+    '書きたがりスト', '左側、ひだり', '沖縄', '福岡', '夫と男児3人',
+    '沖縄出身、福岡在住。書きたがりエッセイストの左側の女です。',
+    '夫と3人の男児と私、合わせて5人で、幸せでドタバタな毎日を過ごしています。',
+    'エッセイの題材は、私生活や思い出を切り取った日常のお話がほとんど。ためになるようでならない話、恥ずかしい話や真面目な話など、いろいろ綴っていきます。',
+    '平成のインターネット黎明期。私にとっての「インターネット大航海時代」を思わせる、なんだかちょっぴり懐かしいWebサイトを作りたいと思ったからです。',
+    'BBSへの書き込み、リアルタイムな日記、個人サイトならではの豊富すぎないボリューム感。ここで、平成のインターネットをもう一度つくっていきたいです。',
+    'キリ番を踏んだら、ぜひBBSへひとことお願いします！',
+  ]) assert.match(profile, new RegExp(text));
+  for (const text of ['文章を書くこと', '手紙を書くこと', 'インターネットを泳ぐこと', '動画を見ること', '興味のない話を聞くこと']) {
+    assert.match(profile, new RegExp(`<li>${text}</li>`));
+  }
+  const history = ['厨二病丸出しのチャット経験', '携帯電話で作った自作サイト', '学内インターネットでのブログ', 'Twitterやmixiの黎明期', 'GRAVITY'];
+  let previous = -1;
+  for (const item of history) {
+    const index = profile.indexOf(item);
+    assert.ok(index > previous, `${item} must retain its approved order`);
+    previous = index;
+  }
+  assert.match(profile, /<dl class="profile-facts">/);
+  assert.match(profile, /<ol>/);
+  assert.match(profile, /href="\/bbs\/"/);
+  assert.match(css, /\.profile-preferences/);
+  assert.match(css, /@media \(max-width: 700px\)/);
+});
+
+test('links page keeps the five approved external bookmarks in order', async () => {
+  const [page, css] = await Promise.all([
+    read('public_html/links/index.php'), read('public_html/assets/css/inner-pages.css'),
+  ]);
+  const bookmarks = [
+    ['面白法人カヤック', 'https://www.kayac.com/'],
+    ['すごいWEB', 'https://sugoiweb.nezihiko.com/'],
+    ['29g', 'https://29g.net/'],
+    ['オモコロ', 'https://omocoro.jp/'],
+    ['洒落怖超まとめ・人気作', 'https://dangi.link/category/%E4%BA%BA%E6%B0%97%E4%BD%9C/'],
+  ];
+  let previous = -1;
+  for (const [name, url] of bookmarks) {
+    const index = page.indexOf(name);
+    assert.ok(index > previous, `${name} must retain its approved order`);
+    previous = index;
+    assert.match(page, new RegExp(`'url' => '${url.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}'`));
+  }
+  assert.match(page, /target="_blank" rel="noopener noreferrer"/);
+  assert.match(page, /<ol class="bookmark-list">/);
+  assert.match(page, /bookmark-domain/);
+  assert.match(page, /if \(!empty\(\$link\['description'\]\)\)/);
+  assert.match(page, /このサイトへのリンク/);
+  assert.match(page, /「左側の窓」へのリンクは自由です。公開後、リンク用の小さなバナーも用意する予定です。/);
+  assert.match(css, /\.bookmark-list/);
+  assert.match(css, /bookmark-item:nth-child\(even\)/);
 });
 
 test('public palette uses coral, turquoise, ivory and mint tokens', async () => {
@@ -154,7 +210,7 @@ test('every navigation destination has a PHP page', async () => {
   const routes = ['profile', 'writing', 'links', 'about'];
   for (const route of routes) {
     const page = await read(`public_html/${route}/index.php`);
-    assert.match(page, route === 'profile' || route === 'writing' ? /views\/header\.php/ : /basic-page\.php/);
+    assert.match(page, route === 'about' ? /basic-page\.php/ : /views\/header\.php/);
     assert.match(page, new RegExp(`activePath = '/${route}/'`));
   }
 });
