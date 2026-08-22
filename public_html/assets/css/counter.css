@@ -122,3 +122,14 @@ footer .owner-link:focus-visible {
     padding: 8px 12px;
   }
 }
+
+.kiriban-message { border-color: var(--orange-dark); color: #7f4146; background: var(--pink); }
+.kiriban-celebration { background: rgb(23 127 124 / 52%); }
+.kiriban-card { border-color: var(--line); background: var(--paper); box-shadow: 8px 9px rgb(42 159 155 / 28%); }
+.kiriban-sparkles, .kiriban-kicker { color: var(--orange-dark); }
+.kiriban-number { background: var(--navy); }
+.kiriban-actions { display: grid; gap: 10px; margin-top: 19px; }
+.kiriban-bbs-link, .kiriban-card button { display: block; min-height: 44px; padding: 11px 18px; border: 1px solid var(--line); border-radius: 999px; text-decoration: none; font: 12px "Yu Gothic", sans-serif; cursor: pointer; }
+.kiriban-bbs-link { color: #fff; border-color: var(--orange-dark); background: var(--orange); }
+.kiriban-bbs-link:hover, .kiriban-bbs-link:focus-visible { background: var(--orange-dark); }
+.kiriban-card button:hover, .kiriban-card button:focus-visible { background: var(--blue); }

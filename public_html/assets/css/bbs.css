@@ -48,3 +48,14 @@
   .bbs-reply-actions { align-items: flex-start; flex-direction: column; }
   .bbs-reply-actions button { align-self: flex-end; }
 }
+
+.bbs-notice { background: var(--pink); }
+.bbs-composer { background: var(--mint); }
+.bbs-composer input, .bbs-composer textarea, .bbs-reply-form input, .bbs-reply-form textarea { border-color: var(--line); background: var(--paper); }
+.bbs-submit button, .bbs-reply-form button { border-color: var(--orange-dark); background: var(--orange); }
+.bbs-submit button:hover, .bbs-submit button:focus-visible, .bbs-reply-form button:hover, .bbs-reply-form button:focus-visible { background: var(--orange-dark); }
+.bbs-threads { background: var(--paper); }
+.bbs-thread { border-color: var(--line); background: #fffdf7; box-shadow: 4px 5px 0 rgb(42 159 155 / 10%); }
+.bbs-reply { border-left-color: var(--blue); background: var(--mint); }
+.bbs-reply.is-owner { border-left-color: var(--orange-dark); background: var(--pink); }
+.bbs-reply.is-owner strong::after { color: var(--orange-dark); }

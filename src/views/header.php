@@ -8,7 +8,7 @@ $visitorCounter = visitor_counter();
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="左側の女が文章や日記、写真を置いている小さな個人サイトです。">
-  <meta name="theme-color" content="#f4f0e7">
+  <meta name="theme-color" content="#2A9F9B">
   <title><?= h($pageTitle ?? '左側の窓') ?></title>
   <link rel="stylesheet" href="<?= h(asset_url('/assets/css/site.css')) ?>">
   <link rel="stylesheet" href="<?= h(asset_url('/assets/css/soft-window.css')) ?>">
@@ -17,6 +17,7 @@ $visitorCounter = visitor_counter();
   <link rel="stylesheet" href="<?= h(asset_url('/assets/css/bbs.css')) ?>">
   <link rel="stylesheet" href="<?= h(asset_url('/assets/css/museum.css')) ?>">
   <link rel="stylesheet" href="<?= h(asset_url('/assets/css/navigation.css')) ?>">
+  <link rel="stylesheet" href="<?= h(asset_url('/assets/css/theme.css')) ?>">
   <script src="<?= h(asset_url('/assets/js/window.js')) ?>" defer></script>
 </head>
 <body>
@@ -29,7 +30,11 @@ $visitorCounter = visitor_counter();
       <h2 id="kiriban-title">キリ番です！</h2>
       <strong class="kiriban-number"><?= h((string) $visitorCounter['display']) ?></strong>
       <p>窓辺へようこそ。<br>ちょっといいことがありますように。</p>
-      <button type="button" data-kiriban-close>窓を閉じる</button>
+      <p class="kiriban-invitation">キリ番の記念に、窓辺へ足あとを残しませんか？</p>
+      <div class="kiriban-actions">
+        <a class="kiriban-bbs-link" href="/bbs/?kiriban=<?= (int) $visitorCounter['count'] ?>">BBSに足あとを残す</a>
+        <button type="button" data-kiriban-close>窓を閉じる</button>
+      </div>
     </div>
   </section>
 <?php endif; ?>

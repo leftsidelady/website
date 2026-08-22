@@ -94,6 +94,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 $_SESSION['bbs_form_started'] ??= time();
 $flashes = consume_flashes();
+$kiribanInput = $_GET['kiriban'] ?? null;
+$kiribanMessage = is_string($kiribanInput) && preg_match('/\A\d{1,19}\z/D', $kiribanInput) === 1
+    ? 'キリ番「' . $kiribanInput . '」を踏みました！'
+    : '';
 $posts = db()->query(
     "SELECT id, display_name, body, parent_id, is_admin, created_at
      FROM bbs_posts
@@ -140,7 +144,7 @@ require $appRoot . '/src/views/header.php';
       <input type="hidden" name="csrf_token" value="<?= h(csrf_token()) ?>">
       <div class="bbs-honeypot" aria-hidden="true"><label>Webサイト<input name="website" tabindex="-1" autocomplete="off"></label></div>
       <label>お名前<input name="display_name" maxlength="40" autocomplete="nickname" required></label>
-      <label>本文<textarea name="body" rows="5" maxlength="2000" required></textarea></label>
+      <label>本文<textarea name="body" rows="5" maxlength="2000" required><?= h($kiribanMessage) ?></textarea></label>
       <div class="bbs-submit"><small>通常はすぐ公開されます。</small><button type="submit">書き込む</button></div>
     </form>
   </section>

@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
+import { readFile, stat } from 'node:fs/promises';
 import test from 'node:test';
 
 const read = (path) => readFile(new URL(`../${path}`, import.meta.url), 'utf8');
@@ -62,13 +62,14 @@ test('database schema covers every planned persistent feature', async () => {
 });
 
 test('visitor counter is persistent and celebrates kiriban numbers', async () => {
-  const [counter, header, footer, schema, css, script] = await Promise.all([
+  const [counter, header, footer, schema, css, script, bbs] = await Promise.all([
     read('src/counter.php'),
     read('src/views/header.php'),
     read('src/views/footer.php'),
     read('database/schema.sql'),
     read('public_html/assets/css/counter.css'),
     read('public_html/assets/js/window.js'),
+    read('public_html/bbs/index.php'),
   ]);
   assert.match(counter, /UPDATE site_counter SET visitor_count = visitor_count \+ 1/);
   assert.match(counter, /leftwindow_visited/);
@@ -81,16 +82,79 @@ test('visitor counter is persistent and celebrates kiriban numbers', async () =>
   assert.match(css, /\.kiriban-celebration/);
   assert.match(css, /position: fixed/);
   assert.match(script, /data-kiriban-close/);
+  assert.match(header, /BBSに足あとを残す/);
+  assert.match(header, /\/bbs\/\?kiriban=/);
+  assert.match(bbs, /preg_match\('\/\\A\\d\{1,19\}\\z\/D'/);
+  assert.match(bbs, /キリ番「/);
+  assert.match(bbs, /h\(\$kiribanMessage\)/);
   assert.match(header, /visitorCounter\['display'\]/);
   assert.match(footer, /href="\/admin\/"/);
   assert.match(schema, /CREATE TABLE IF NOT EXISTS site_counter/);
+});
+
+test('writing page securely caches and renders the six newest note articles', async () => {
+  const [bootstrap, helper, page, css] = await Promise.all([
+    read('src/bootstrap.php'), read('src/note.php'), read('public_html/writing/index.php'),
+    read('public_html/assets/css/inner-pages.css'),
+  ]);
+  assert.match(bootstrap, /require_once __DIR__ \. '\/note\.php'/);
+  assert.match(bootstrap, /\['02', 'note', '最新記事', '\/writing\/'\]/);
+  assert.match(helper, /NOTE_CACHE_TTL_SECONDS = 3600/);
+  assert.match(helper, /NOTE_FETCH_TIMEOUT_SECONDS = 3/);
+  assert.match(helper, /CURLOPT_FOLLOWLOCATION => false/);
+  assert.match(helper, /CURLOPT_TIMEOUT => NOTE_FETCH_TIMEOUT_SECONDS/);
+  assert.match(helper, /LIBXML_NONET/);
+  assert.match(helper, /<!DOCTYPE\|<!ENTITY/);
+  assert.match(helper, /note_article_url_is_allowed/);
+  assert.match(helper, /\$parts\['host'\].*=== 'note\.com'/s);
+  assert.match(helper, /str_starts_with\(\$parts\['path'\].*'\/leftsidelady\/'/s);
+  assert.match(helper, /return \$cached/);
+  assert.match(helper, /error_log\('note RSS refresh failed:/);
+  assert.match(page, /note_latest_articles\(\)/);
+  assert.match(page, /NOTE_PROFILE_URL/);
+  assert.match(page, /target="_blank" rel="noopener"/);
+  assert.match(page, /note-fallback/);
+  assert.match(page, /noteですべての記事を見る/);
+  assert.match(css, /\.note-grid/);
+  assert.match(css, /grid-template-columns: 1fr/);
+});
+
+test('public note labels and profile image follow the approved presentation', async () => {
+  const [home, writing, profile, bootstrap, image] = await Promise.all([
+    read('public_html/index.php'), read('public_html/writing/index.php'), read('public_html/profile/index.php'),
+    read('src/bootstrap.php'), stat(new URL('../public_html/assets/images/profile-window.jpg', import.meta.url)),
+  ]);
+  assert.match(home, /<h2>note<\/h2>/);
+  assert.match(home, /href="\/writing\/"/);
+  assert.doesNotMatch(home + writing + bootstrap, /書いたやつ/);
+  assert.match(writing, /\$pageTitle = 'note｜左側の窓'/);
+  assert.match(writing, /<p class="eyebrow">NOTE<\/p>/);
+  assert.match(profile, /profile-window\.jpg/);
+  assert.match(profile, /width="1254" height="1254"/);
+  assert.match(profile, /インターネットでは「左側の女」という名前を使っています。/);
+  assert.match(profile, /文章を書いたり、写真を撮ったり、気になったものを眺めたりしています。/);
+  assert.match(profile, /流れて消えていくものを、少し立ち止まって置いておける場所にしたいと思っています。/);
+  assert.ok(image.size > 200000);
+});
+
+test('public palette uses coral, turquoise, ivory and mint tokens', async () => {
+  const [site, bbs, counter, museum] = await Promise.all([
+    read('public_html/assets/css/theme.css'), read('public_html/assets/css/bbs.css'),
+    read('public_html/assets/css/counter.css'), read('public_html/assets/css/museum.css'),
+  ]);
+  for (const color of ['#FFF9ED', '#DCE8E4', '#303536', '#F07878', '#E26669', '#2A9F9B', '#177F7C', '#F9D8D3', '#CFE8E5', '#344B61', '#858B88']) {
+    assert.match(site, new RegExp(color));
+  }
+  assert.match(bbs, /var\(--orange\)/);
+  assert.match(counter, /kiriban-bbs-link/);
+  assert.match(museum, /var\(--pink\)/);
 });
 
 test('every navigation destination has a PHP page', async () => {
   const routes = ['profile', 'writing', 'links', 'about'];
   for (const route of routes) {
     const page = await read(`public_html/${route}/index.php`);
-    assert.match(page, /basic-page\.php/);
+    assert.match(page, route === 'profile' || route === 'writing' ? /views\/header\.php/ : /basic-page\.php/);
     assert.match(page, new RegExp(`activePath = '/${route}/'`));
   }
 });

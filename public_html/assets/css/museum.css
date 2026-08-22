@@ -10,3 +10,6 @@
 .photo-comment { padding: 13px 0; border-top: 1px dotted var(--line); }.photo-comment header { display: flex; justify-content: space-between; gap: 12px; font-size: 11px; }.photo-comment time { color: #777; font: 9px "Courier New", monospace; }.photo-comment p { margin: 8px 0 0; font: 12px/1.8 "Yu Mincho", serif; }
 .photo-comments details { margin-top: 22px; color: var(--blue); font-size: 11px; }.photo-comments summary { cursor: pointer; }.photo-comments form { display: grid; gap: 10px; margin-top: 13px; }.photo-comments label { display: grid; gap: 5px; color: #60615d; }.photo-comments input,.photo-comments textarea { width: 100%; padding: 10px 12px; border: 1px solid #99968e; border-radius: 8px; background: #fff; }.photo-comments textarea { resize: vertical; }.photo-comments button { justify-self: end; padding: 8px 15px; border: 1px solid #496251; border-radius: 999px; color: white; background: #587360; }
 @media(max-width:760px){.museum-gallery{padding:30px 20px 55px}.museum-photo{grid-template-columns:1fr}.museum-photo figure{border-right:0;border-bottom:1px solid var(--line)}.museum-photo figcaption{flex-direction:column}.museum-message{margin:20px}}
+.museum-gallery { background: var(--pink); }
+.museum-photo figure img { background: var(--mint); }
+.photo-comments button { border-color: var(--orange-dark); background: var(--orange); }

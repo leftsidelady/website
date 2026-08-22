@@ -8,6 +8,7 @@ require_once __DIR__ . '/auth.php';
 require_once __DIR__ . '/counter.php';
 require_once __DIR__ . '/bbs.php';
 require_once __DIR__ . '/museum.php';
+require_once __DIR__ . '/note.php';
 
 function h(string $value): string
 {
@@ -18,7 +19,7 @@ function site_menu_items(): array
 {
     return [
         ['01', '左側の女', '自己紹介', '/profile/'],
-        ['02', '書いたやつ', 'noteの記事', '/writing/'],
+        ['02', 'note', '最新記事', '/writing/'],
         ['03', 'ダイアリー', 'ひとりごと', '/diary/'],
         ['04', 'BBS', '訪問者の書き込み', '/bbs/'],
         ['05', 'リンク', '好きなwebサイト', '/links/'],

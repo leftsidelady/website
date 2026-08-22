@@ -71,9 +71,9 @@ require $appRoot . '/src/views/header.php';
 
   <section class="room-grid" aria-label="このサイトにある部屋">
     <article class="room-card">
-      <p class="card-kicker">RECENT WRITING</p><h2>書いたやつ</h2>
+      <p class="card-kicker">LATEST NOTE</p><h2>note</h2>
       <p>noteに置いている文章を、こちらの窓から案内します。</p>
-      <a href="https://note.com/leftsidelady" rel="me noopener" target="_blank">noteを見にいく →</a>
+      <a href="/writing/">最新記事をのぞく →</a>
     </article>
     <article class="room-card diary-card">
       <p class="card-kicker">LATEST DIARY</p><h2>ダイアリー</h2>
